@@ -2,7 +2,7 @@ package dev.ixpu.leaguemechanics.rune.paths.inspiration;
 
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.manager.DebuffManager;
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.debuff.DebuffType;
 import dev.ixpu.leaguemechanics.rune.paths.RunePath;
 import dev.ixpu.leaguemechanics.rune.slots.RuneSlot;

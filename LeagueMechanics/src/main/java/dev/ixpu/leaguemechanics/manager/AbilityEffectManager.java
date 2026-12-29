@@ -161,7 +161,7 @@ public class AbilityEffectManager {
         if (isActive(player, AbilityEffectType.SANGUINE_POOL)) bonus += getConfiguredSanguinePoolMovementSpeed();
         if (isActive(player, AbilityEffectType.INSPIRE)) bonus += getConfiguredInspireMovementSpeed();
         if (isActive(player, AbilityEffectType.BATTLE_ROAR)) bonus += getConfiguredBattleRoarMovementSpeed();
-        return bonus;
+        return bonus + SpellCastingManager.getInstance().getMovementSpeedBonus(player);
     }
 
     public ActiveStatus getActiveStatus(Player player) {

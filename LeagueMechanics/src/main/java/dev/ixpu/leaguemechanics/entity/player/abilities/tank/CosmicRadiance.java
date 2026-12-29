@@ -1,5 +1,6 @@
 package dev.ixpu.leaguemechanics.entity.player.abilities.tank;
 
+import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityCastType;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClassType;
 import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityEffectType;
@@ -94,10 +95,11 @@ public class CosmicRadiance extends ClassAbilities {
         double invulnerableSeconds = getInvulnerableSeconds();
         int invulnerableTicks = Math.max(0, (int) Math.round(invulnerableSeconds * 20.0));
         double hearts = getAbsorptionHearts();
+        double effectScale = hearts > 0 ? AbilityCastType.amplify(caster, 1.0) : 1.0;
 
         for (Player target : targets) {
             effects.activate(target, AbilityEffectType.COSMIC_RADIANCE);
-            SupportEffects.grantAbsorption(target, absorptionKey, hearts);
+            SupportEffects.grantAbsorption(target, absorptionKey, hearts, effectScale);
             target.getWorld().playSound(target.getLocation().add(0, 1.0, 0), Sound.BLOCK_BEACON_POWER_SELECT, 0.7f, 1.6f);
         }
         caster.getWorld().playSound(caster.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1.0f, 0.6f);

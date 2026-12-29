@@ -7,7 +7,7 @@ import org.bukkit.boss.BossBar;
 import org.bukkit.entity.Player;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.ClassPassives;
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 
 import java.util.HashMap;
 import java.util.Locale;

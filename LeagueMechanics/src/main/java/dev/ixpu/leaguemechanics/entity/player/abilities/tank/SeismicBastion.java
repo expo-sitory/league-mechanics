@@ -1,5 +1,6 @@
 package dev.ixpu.leaguemechanics.entity.player.abilities.tank;
 
+import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityCastType;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.debuff.DebuffType;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClassType;
@@ -127,6 +128,7 @@ public class SeismicBastion extends ClassAbilities {
             } else {
                 target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, ticks, slowAmplifier, false, true));
                 target.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, ticks, NAUSEA_AMPLIFIER, false, false));
+                AbilityCastType.markCrowdControl(target);
             }
         }
 

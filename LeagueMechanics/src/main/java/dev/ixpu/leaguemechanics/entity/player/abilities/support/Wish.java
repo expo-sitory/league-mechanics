@@ -1,5 +1,6 @@
 package dev.ixpu.leaguemechanics.entity.player.abilities.support;
 
+import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityCastType;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClassType;
 import dev.ixpu.leaguemechanics.entity.player.PlayerStats;
@@ -84,7 +85,7 @@ public class Wish extends ClassAbilities {
 
         boolean healedAnyone = false;
         for (Player target : targets) {
-            if (heal(target, fraction)) healedAnyone = true;
+            if (heal(caster, target, fraction)) healedAnyone = true;
         }
 
         if (!healedAnyone) {
@@ -96,7 +97,7 @@ public class Wish extends ClassAbilities {
         return true;
     }
 
-    private boolean heal(Player target, double fraction) {
+    private boolean heal(Player caster, Player target, double fraction) {
         AttributeInstance maxAttr = target.getAttribute(Attribute.MAX_HEALTH);
         if (maxAttr == null) return false;
 
@@ -106,7 +107,7 @@ public class Wish extends ClassAbilities {
         if (UndyingRage.isActive(target)) return false;
 
         double multiplier = PlayerStats.getOrCreate(target).getEffectiveHealingMultiplier(target);
-        double amount = max * fraction * multiplier;
+        double amount = AbilityCastType.amplify(caster, max * fraction * multiplier);
         target.setHealth(Math.min(max, current + amount));
 
         Location sky = target.getLocation().add(0, target.getHeight() + WishFall.GAP, 0);

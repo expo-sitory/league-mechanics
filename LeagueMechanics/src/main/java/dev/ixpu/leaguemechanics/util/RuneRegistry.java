@@ -1,7 +1,5 @@
 package dev.ixpu.leaguemechanics.util;
 
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;

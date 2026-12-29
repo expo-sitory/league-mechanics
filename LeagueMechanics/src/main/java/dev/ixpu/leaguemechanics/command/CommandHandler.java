@@ -4,11 +4,8 @@ import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClass;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClassType;
 import dev.ixpu.leaguemechanics.buff.BuffType;
-import dev.ixpu.leaguemechanics.manager.BuffManager;
-import dev.ixpu.leaguemechanics.manager.ItemShopManager;
-import dev.ixpu.leaguemechanics.manager.PartyManager;
+import dev.ixpu.leaguemechanics.manager.*;
 import dev.ixpu.leaguemechanics.entity.player.abilities.ClassAbilities;
-import dev.ixpu.leaguemechanics.manager.ClassAbilitiesManager;
 import dev.ixpu.leaguemechanics.entity.player.abilities.ClassAbilitiesRegistry;
 import dev.ixpu.leaguemechanics.rune.shards.ShardStats;
 import dev.ixpu.leaguemechanics.util.RunePersistence;
@@ -17,14 +14,11 @@ import dev.ixpu.leaguemechanics.entity.player.PlayerKDA;
 import dev.ixpu.leaguemechanics.gui.InspectGUI;
 import dev.ixpu.leaguemechanics.gui.ItemShopGUI;
 
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.rune.paths.RunePath;
 import dev.ixpu.leaguemechanics.util.RuneRegistry;
 import dev.ixpu.leaguemechanics.rune.slots.RuneSlot;
 import dev.ixpu.leaguemechanics.rune.shards.RuneShard;
-
-import dev.ixpu.leaguemechanics.manager.ItemStatsManager;
-import dev.ixpu.leaguemechanics.manager.RuneManager;
 
 import dev.ixpu.leaguemechanics.listener.PlayerEventListener;
 import dev.ixpu.leaguemechanics.listener.PlayerSkillListener;
@@ -101,6 +95,7 @@ public class CommandHandler implements CommandExecutor {
             case "party" -> handlePartyCommand(sender, args);
             case "dash" -> handleDashCommand(sender, args);
             case "ability" -> handleSkillsCommand(sender, args);
+            case "spell" -> handleSpellCommand(sender, args);
             default -> {
                 sender.sendMessage(Component.text("§cUnknown subcommand."));
                 yield false;
@@ -138,6 +133,76 @@ public class CommandHandler implements CommandExecutor {
             case ALREADY_SELECTED -> player.sendMessage(Component.text("§7You already have §e" + skill.getDisplayName() + " §7selected."));
         }
         return true;
+    }
+
+    private boolean handleSpellCommand(CommandSender sender, String[] args) {
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(Component.text("§cOnly players can use this command."));
+            return true;
+        }
+        if (!sender.hasPermission("leaguemechanics.user")) {
+            sender.sendMessage(Component.text("§cYou don't have permission to use this command."));
+            return true;
+        }
+
+        SpellCastingManager spells = SpellCastingManager.getInstance();
+        String sub = args.length >= 2 ? args[1].toLowerCase() : "";
+
+        if (sub.equals("list")) {
+            player.sendMessage(Component.text("§6Summoner spells:"));
+            for (dev.ixpu.leaguemechanics.entity.player.spells.SummonerSpell spell : spells.all()) {
+                player.sendMessage(Component.text("§7- §e" + spell.getId() + " §7(" + spell.getDisplayName() + ")"));
+            }
+            for (int slot = 1; slot <= SpellCastingManager.SLOT_COUNT; slot++) {
+                dev.ixpu.leaguemechanics.entity.player.spells.SummonerSpell selected = spells.getSelectedSpell(player, slot);
+                player.sendMessage(Component.text("§7Slot " + slot + ": §f" + (selected != null ? selected.getDisplayName() : "none")));
+            }
+            return true;
+        }
+
+        if (sub.equals("clear") && args.length >= 3) {
+            int slot = parseSpellSlot(args[2]);
+            if (slot == -1) {
+                player.sendMessage(Component.text("§cThe slot must be 1 or 2."));
+                return true;
+            }
+            spells.clearSlot(player, slot);
+            player.sendMessage(Component.text("§aSummoner spell slot " + slot + " cleared."));
+            return true;
+        }
+
+        if (sub.equals("select") && args.length >= 4) {
+            int slot = parseSpellSlot(args[2]);
+            if (slot == -1) {
+                player.sendMessage(Component.text("§cThe slot must be 1 or 2."));
+                return true;
+            }
+            dev.ixpu.leaguemechanics.entity.player.spells.SummonerSpell spell = spells.get(args[3]);
+            if (spell == null) {
+                player.sendMessage(Component.text("§cUnknown summoner spell: §e" + args[3]));
+                return true;
+            }
+            switch (spells.select(player, slot, spell)) {
+                case OK -> player.sendMessage(Component.text("§aSummoner spell " + slot + " set to §e" + spell.getDisplayName()));
+                case INVALID_SLOT -> player.sendMessage(Component.text("§cThe slot must be 1 or 2."));
+                case DUPLICATE -> player.sendMessage(Component.text("§c" + spell.getDisplayName() + " is already selected in your other slot. Pick two different spells."));
+                case ALREADY_SELECTED -> player.sendMessage(Component.text("§7You already have §e" + spell.getDisplayName() + " §7in slot " + slot + "."));
+                case INVENTORY_FULL -> player.sendMessage(Component.text("§cYour inventory is full. Free a slot first."));
+            }
+            return true;
+        }
+
+        player.sendMessage(Component.text("§cUsage: /lm spell select <1|2> <spell>, /lm spell clear <1|2> or /lm spell list"));
+        return true;
+    }
+
+    private int parseSpellSlot(String input) {
+        try {
+            int slot = Integer.parseInt(input);
+            return slot >= 1 && slot <= SpellCastingManager.SLOT_COUNT ? slot : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     private boolean handleClassCommand(CommandSender sender, String[] args) {
@@ -602,12 +667,12 @@ public class CommandHandler implements CommandExecutor {
         }
 
         if (args.length < 2) {
-            sendRunesUsage(player);
-            return true;
+            return openRuneDialogs(player);
         }
 
         String runesSubcommand = args[1].toLowerCase();
         return switch (runesSubcommand) {
+            case "menu"     -> openRuneDialogs(player);
             case "select"   -> handleRuneSelect(player, args);
             case "clear"    -> handleRunesClear(player, args);
             case "info"     -> handleRunesInfo(player);
@@ -618,10 +683,22 @@ public class CommandHandler implements CommandExecutor {
         };
     }
 
+    /** Opens the rune dialog, falls back to the command list on servers without the dialog API. */
+    private boolean openRuneDialogs(Player player) {
+        var dialogs = dev.ixpu.leaguemechanics.LeagueMechanics.getInstance().getRuneDialogs();
+        if (dialogs == null) {
+            sendRunesUsage(player);
+            return true;
+        }
+        dialogs.open(player);
+        return true;
+    }
+
     private void sendRunesUsage(Player player) {
         player.sendMessage(Component.text("§6§lʀᴜɴᴇꜱ ᴄᴏᴍᴍᴀɴᴅꜱ:"));
+        player.sendMessage(Component.text("§7  /lm runes §8— §fopen the rune menu (also /runes)"));
         player.sendMessage(Component.text("§7  /lm runes select primary §e<path> [keystone] [slot1] [slot2] [slot3]"));
-        //player.sendMessage(Component.text("§7  /lm runes select secondary §e<path> [slot1] [slot2]"));
+        player.sendMessage(Component.text("§7  /lm runes select secondary §e<path> [slot1] [slot2]"));
         player.sendMessage(Component.text("§7  /lm runes select shards §e<row-1|row-2|row-3> <option-1|option-2|option-3>"));
         player.sendMessage(Component.text("§7  /lm runes info §8— §fshow currently equipped runes"));
     }
@@ -667,6 +744,16 @@ public class CommandHandler implements CommandExecutor {
             return true;
         }
 
+        dev.ixpu.leaguemechanics.entity.player.PlayerRuneData existingRuneData = runeManager.getPlayerRuneData(player);
+        boolean secondaryCleared = false;
+        if (existingRuneData != null && path.equals(existingRuneData.getSecondaryPath())) {
+            runeManager.clearPlayerSecondaryTree(player);
+            runePersistence.saveSecondaryPath(player.getUniqueId(), null);
+            runePersistence.saveSecondaryRuneSlot(player.getUniqueId(), RuneSlot.SECONDARY_SLOT_1, null);
+            runePersistence.saveSecondaryRuneSlot(player.getUniqueId(), RuneSlot.SECONDARY_SLOT_2, null);
+            secondaryCleared = true;
+        }
+
         runeManager.setPlayerPrimaryPath(player, path);
         runePersistence.savePrimaryPath(player.getUniqueId(), path);
 
@@ -689,40 +776,100 @@ public class CommandHandler implements CommandExecutor {
             summary.append(" §7| ").append(slot.getId()).append(": §e").append(rune.getId());
         }
         player.sendMessage(Component.text(summary.toString()));
+        if (secondaryCleared) {
+            player.sendMessage(Component.text("§7Your secondary runes were cleared because the secondary path can't be the same as the primary path."));
+        }
         return true;
     }
 
     private boolean handleRuneSelectSecondary(Player player, String[] args) {
-//        if (args.length < 4 || args.length > 6) {
-//            player.sendMessage(Component.text("§cUsage: /lm runes select secondary <path> [slot1] [slot2]"));
-//            return true;
-//        }
+        if (!player.hasPermission("player.runes-selector")) {
+            player.sendMessage(Component.text("§cYou don't have permission to use this command."));
+            return true;
+        }
+        if (args.length < 4 || args.length > 6) {
+            player.sendMessage(Component.text("§cUsage: /lm runes select secondary <path> [slot1] [slot2]"));
+            player.sendMessage(Component.text("§7The path must be different from your primary path, and the two runes must be from different rows."));
+            return true;
+        }
 
-//        RunePath path = RunePath.fromId(args[3].toLowerCase());
-//        if (path == null) {
-//            player.sendMessage(Component.text("§cInvalid path. Use: domination, precision, inspiration, resolve, or sorcery"));
-//            return true;
-//        }
+        RunePath path = RunePath.fromId(args[3].toLowerCase());
+        if (path == null) {
+            player.sendMessage(Component.text("§cInvalid path. Use: domination, precision, inspiration, resolve, or sorcery"));
+            return true;
+        }
 
-//        runeManager.setPlayerSecondaryPath(player, path);
-//        runePersistence.saveSecondaryPath(player.getUniqueId(), path);
+        dev.ixpu.leaguemechanics.entity.player.PlayerRuneData runeData = runeManager.getPlayerRuneData(player);
+        RunePath primaryPath = runeData != null ? runeData.getPrimaryPath() : null;
+        if (path.equals(primaryPath)) {
+            player.sendMessage(Component.text("§cYour secondary path must be different from your primary path (§e" + primaryPath.getId() + "§c)."));
+            return true;
+        }
+        if (!player.hasPermission("secondary-rune-path." + path.getId())) {
+            player.sendMessage(Component.text("§cYou don't have permission to use the " + path.getId() + " path as a secondary path."));
+            return true;
+        }
 
-//        RuneSlot[] slotOrder = {RuneSlot.SECONDARY_SLOT_1, RuneSlot.SECONDARY_SLOT_2};
-//        StringBuilder summary = new StringBuilder("§aSecondary path set to §e" + path.getId());
+        RuneSlot[] slotOrder = {RuneSlot.SECONDARY_SLOT_1, RuneSlot.SECONDARY_SLOT_2};
+        CooldownHandler[] chosen = new CooldownHandler[slotOrder.length];
+        for (int i = 4; i < args.length; i++) {
+            CooldownHandler rune = resolveAndValidateSecondaryRune(player, args[i], path, slotOrder[i - 4]);
+            if (rune == null) return true;
+            chosen[i - 4] = rune;
+        }
 
-//        for (int i = 4; i < args.length; i++) {
-//            RuneSlot slot = slotOrder[i - 4];
-//            CooldownHandler rune = resolveAndValidateRune(player, args[i], path, slot);
-//            if (rune == null) return true;
+        boolean samePath = runeData != null && path.equals(runeData.getSecondaryPath());
+        CooldownHandler[] result = {chosen[0], chosen[1]};
+        if (samePath) {
+            if (result[0] == null) result[0] = runeData.getSecondarySlot1Rune();
+            if (result[1] == null) result[1] = runeData.getSecondarySlot2Rune();
+        }
+        if (result[0] != null && result[1] != null && result[0].getGroup() == result[1].getGroup()) {
+            player.sendMessage(Component.text("§c" + result[0].getId() + " and " + result[1].getId()
+                    + " are both row " + result[0].getGroup().getRow() + " runes. Secondary runes must be from different rows."));
+            return true;
+        }
 
-//            applySecondaryRune(player, slot, rune);
-//            runePersistence.saveSecondaryRuneSlot(player.getUniqueId(), slot, rune.getId());
+        if (!samePath) {
+            runeManager.clearPlayerSecondaryTree(player);
+            runePersistence.saveSecondaryRuneSlot(player.getUniqueId(), RuneSlot.SECONDARY_SLOT_1, null);
+            runePersistence.saveSecondaryRuneSlot(player.getUniqueId(), RuneSlot.SECONDARY_SLOT_2, null);
+            runeManager.setPlayerSecondaryPath(player, path);
+            runePersistence.saveSecondaryPath(player.getUniqueId(), path);
+        }
 
-//            summary.append(" §7| ").append(slot.getId()).append(": §e").append(rune.getId());
-//        }
-//        player.sendMessage(Component.text(summary.toString()));
-        player.sendMessage(Component.text("Secondary and Primary rune slots under development"));
+        StringBuilder summary = new StringBuilder("§aSecondary path set to §e" + path.getId());
+        for (int i = 0; i < slotOrder.length; i++) {
+            if (chosen[i] == null) continue;
+            applySecondaryRune(player, slotOrder[i], chosen[i]);
+            runePersistence.saveSecondaryRuneSlot(player.getUniqueId(), slotOrder[i], chosen[i].getId());
+            summary.append(" §7| ").append(slotOrder[i].getId()).append(": §e").append(chosen[i].getId());
+        }
+        player.sendMessage(Component.text(summary.toString()));
         return true;
+    }
+
+    private CooldownHandler resolveAndValidateSecondaryRune(Player player, String runeId, RunePath path, RuneSlot slot) {
+        String normalized = runeId.toLowerCase();
+        CooldownHandler rune = RuneRegistry.getInstance().getRune(normalized);
+        if (rune == null) {
+            player.sendMessage(Component.text("§cRune not found: §e" + normalized));
+            return null;
+        }
+        if (!rune.isLesserRune()) {
+            player.sendMessage(Component.text("§c" + normalized + " is not a lesser rune."));
+            return null;
+        }
+        if (!rune.getPath().equals(path)) {
+            player.sendMessage(Component.text("§c" + normalized + " is not in the " + path.getId() + " path."));
+            return null;
+        }
+        String permissionKey = "secondary-rune." + slot.getId().substring("secondary-".length()) + "." + normalized;
+        if (!player.hasPermission(permissionKey)) {
+            player.sendMessage(Component.text("§cYou don't have permission to select " + normalized + "."));
+            return null;
+        }
+        return rune;
     }
 
     private void applyPrimaryRune(Player player, RuneSlot slot, CooldownHandler rune) {
@@ -885,7 +1032,10 @@ public class CommandHandler implements CommandExecutor {
             player.sendMessage(Component.text("§c" + normalized + " is not in the " + path.getId() + " path."));
             return null;
         }
-        if (!rune.getSlot().equals(slot)) {
+        boolean fitsSlot = slot == RuneSlot.KEYSTONE
+                ? rune.getSlot() == RuneSlot.KEYSTONE
+                : rune.getGroup() != null && rune.getGroup().getPrimarySlot() == slot;
+        if (!fitsSlot) {
             player.sendMessage(Component.text("§c" + normalized + " is not a " + slot.getId() + " slot rune"));
             return null;
         }
@@ -894,9 +1044,14 @@ public class CommandHandler implements CommandExecutor {
             player.sendMessage(Component.text("§cYou don't have permission to use the " + path.getId() + " path."));
             return null;
         }
-        String permissionKey = slot == RuneSlot.KEYSTONE
-                ? "rune-keystone." + normalized
-                : "rune." + normalized;
+        String permissionKey;
+        if (slot == RuneSlot.KEYSTONE) {
+            permissionKey = "rune-keystone." + normalized;
+        } else if (slot.getId().startsWith("primary-slot-")) {
+            permissionKey = "primary-rune." + slot.getId().substring("primary-".length()) + "." + normalized;
+        } else {
+            permissionKey = "rune." + normalized;
+        }
         if (!player.hasPermission(permissionKey)) {
             player.sendMessage(Component.text("§cYou don't have permission to select " + normalized + "."));
             return null;

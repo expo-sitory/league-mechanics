@@ -3,6 +3,7 @@ package dev.ixpu.leaguemechanics.listener;
 import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.ClassPassives;
+import dev.ixpu.leaguemechanics.entity.player.PlayerRuneData;
 import dev.ixpu.leaguemechanics.entity.player.abilities.marksman.FinalHour;
 import dev.ixpu.leaguemechanics.entity.player.skills.Dash;
 import dev.ixpu.leaguemechanics.entity.player.skills.DoubleJump;
@@ -10,6 +11,7 @@ import dev.ixpu.leaguemechanics.debuff.DebuffType;
 import dev.ixpu.leaguemechanics.manager.CombatStateManager;
 import dev.ixpu.leaguemechanics.manager.AbilityEffectManager;
 import dev.ixpu.leaguemechanics.manager.DebuffManager;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import org.bukkit.GameMode;
 import org.bukkit.Input;
 import org.bukkit.Location;
@@ -135,6 +137,7 @@ public class PlayerSkillListener implements Listener {
 
         combatState.markDashFallImmunity(uuid, DASH_FALL_IMMUNITY_MS);
         FinalHour.onMobility(player);
+        notifyRunesOfMobility(player);
 
         Location loc = player.getLocation();
         player.getWorld().playSound(loc, Sound.ENTITY_ENDER_DRAGON_FLAP, 0.6f, 1.6f);
@@ -172,6 +175,18 @@ public class PlayerSkillListener implements Listener {
         return ClassPassives.skipsMobilityHungerCost(player) ? 0 : HUNGER_COST;
     }
 
+    private void notifyRunesOfMobility(Player player) {
+        var runeManager = plugin.getRuneManager();
+        if (runeManager == null || !runeManager.hasActiveRunes(player)) return;
+        PlayerRuneData data = runeManager.getPlayerRuneData(player);
+        if (data == null) return;
+        for (CooldownHandler rune : data.getAllRunes()) {
+            if (rune != null) {
+                rune.onDashOrDoubleJump(player);
+            }
+        }
+    }
+
     private void performDoubleJump(Player player) {
         if (doubleJumpCooldown.isOnCooldown(player)) {
             return;
@@ -189,6 +204,7 @@ public class PlayerSkillListener implements Listener {
 
         combatState.markDashFallImmunity(player.getUniqueId(), DOUBLE_JUMP_FALL_IMMUNITY_MS);
         FinalHour.onMobility(player);
+        notifyRunesOfMobility(player);
 
         Location loc = player.getLocation();
         player.getWorld().playSound(loc, Sound.ENTITY_ENDER_DRAGON_FLAP, 0.6f, 1.9f);

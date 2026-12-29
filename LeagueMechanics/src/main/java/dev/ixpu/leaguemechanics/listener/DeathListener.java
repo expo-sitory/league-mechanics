@@ -15,7 +15,7 @@ import dev.ixpu.leaguemechanics.item.passives.ItemPassivesRegistry;
 
 import dev.ixpu.leaguemechanics.manager.*;
 
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.util.RuneRegistry;
 import dev.ixpu.leaguemechanics.rune.paths.sorcery.DeathfireTorch;
 
@@ -79,6 +79,17 @@ public class DeathListener implements Listener {
 
         if (runeRegistry.getRune("deathfire-torch") instanceof DeathfireTorch deathfire) {
             deathfire.clearBurnForTarget(event.getEntity().getUniqueId());
+        }
+
+        if (!(event.getEntity() instanceof Player)) {
+            PlayerRuneData killerRuneData = runeManager.getPlayerRuneData(player);
+            if (killerRuneData != null) {
+                for (CooldownHandler rune : killerRuneData.getAllRunes()) {
+                    if (rune != null) {
+                        rune.onMobKill(player, event.getEntity());
+                    }
+                }
+            }
         }
 
         for (ItemStack item : player.getInventory().getContents()) {

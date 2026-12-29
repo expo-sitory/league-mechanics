@@ -1,5 +1,6 @@
 package dev.ixpu.leaguemechanics.entity.player.abilities.mage;
 
+import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityCastType;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.debuff.DebuffType;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClassType;
@@ -149,6 +150,7 @@ public class PetrifyingGaze extends ClassAbilities {
                 }
             } else {
                 applyToEntity(target, facingCaster, ticks, slowPercent);
+                AbilityCastType.markCrowdControl(target);
             }
 
             world.spawnParticle(Particle.DUST, center, 18, 0.3, 0.4, 0.3, 0, STONE);

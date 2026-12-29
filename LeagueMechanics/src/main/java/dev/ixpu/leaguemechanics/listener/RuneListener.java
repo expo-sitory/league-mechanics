@@ -5,7 +5,7 @@ import dev.ixpu.leaguemechanics.entity.player.PlayerRuneData;
 
 import dev.ixpu.leaguemechanics.manager.RuneManager;
 
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;

@@ -61,7 +61,7 @@ Sources: class base, weapons, items, rune shards, potions and enchantments.
 
 | Class | AD | AP | HP | AR | MR | AS |
 |-------|----|----|----|----|----|----|
-| Fighter | 12 | 4 | 32 | 10 | 15 | 0.60 |
+| Fighter | 12 | 4 | 34 | 10 | 15 | 0.60 |
 | Support | 9 | 7 | 24 | 5 | 5 | 0.20 |
 | Assassin | 7 | 4 | 28 | 4 | 20 | 0.75 |
 | Mage | 1 | 18 | 28 | 5 | 7 | 0.55 |

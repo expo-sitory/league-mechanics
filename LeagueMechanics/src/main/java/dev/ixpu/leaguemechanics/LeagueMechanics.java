@@ -1,6 +1,8 @@
 package dev.ixpu.leaguemechanics;
 
 import dev.ixpu.leaguemechanics.debuff.DebuffTicker;
+import dev.ixpu.leaguemechanics.listener.*;
+import dev.ixpu.leaguemechanics.manager.*;
 import dev.ixpu.leaguemechanics.placeholder.PlaceholderRegistry;
 import dev.ixpu.leaguemechanics.entity.player.PlayerStats;
 import dev.ixpu.leaguemechanics.item.ItemStatsData;
@@ -12,22 +14,7 @@ import dev.ixpu.leaguemechanics.util.RunePersistence;
 import dev.ixpu.leaguemechanics.command.CommandHandler;
 import dev.ixpu.leaguemechanics.command.CommandTabCompletions;
 
-import dev.ixpu.leaguemechanics.manager.BuffManager;
-import dev.ixpu.leaguemechanics.manager.DebuffManager;
-import dev.ixpu.leaguemechanics.manager.MySQLManager;
-import dev.ixpu.leaguemechanics.manager.RuneManager;
-import dev.ixpu.leaguemechanics.manager.ItemStatsManager;
-import dev.ixpu.leaguemechanics.manager.ItemShopManager;
-
-import dev.ixpu.leaguemechanics.listener.DamageListener;
-import dev.ixpu.leaguemechanics.listener.PlayerSkillListener;
-import dev.ixpu.leaguemechanics.listener.DeathListener;
-import dev.ixpu.leaguemechanics.listener.PlayerEventListener;
-import dev.ixpu.leaguemechanics.listener.PlayerStatsListener;
-import dev.ixpu.leaguemechanics.listener.PlayerInventoryListener;
-import dev.ixpu.leaguemechanics.listener.RuneListener;
 import dev.ixpu.leaguemechanics.entity.mob.MobStats;
-import dev.ixpu.leaguemechanics.listener.ClassAbilitiesListener;
 import dev.ixpu.leaguemechanics.entity.player.abilities.ClassAbilitiesRegistry;
 import dev.ixpu.leaguemechanics.entity.player.abilities.assassin.BattleRoar;
 import dev.ixpu.leaguemechanics.entity.player.abilities.tank.CosmicRadiance;
@@ -57,7 +44,7 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.configuration.file.FileConfiguration;
 
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.util.RuneRegistry;
 
 import dev.ixpu.leaguemechanics.rune.paths.precision.Conqueror;
@@ -80,6 +67,42 @@ import dev.ixpu.leaguemechanics.rune.paths.sorcery.DeathfireTorch;
 import dev.ixpu.leaguemechanics.rune.paths.inspiration.GlacialAugment;
 import dev.ixpu.leaguemechanics.rune.paths.inspiration.FirstStrike;
 
+import dev.ixpu.leaguemechanics.rune.slots.domination.CheapShot;
+import dev.ixpu.leaguemechanics.rune.slots.domination.SuddenImpact;
+import dev.ixpu.leaguemechanics.rune.slots.domination.TasteOfBlood;
+import dev.ixpu.leaguemechanics.rune.slots.precision.AbsorbLife;
+import dev.ixpu.leaguemechanics.rune.slots.precision.PresenceOfMind;
+import dev.ixpu.leaguemechanics.rune.slots.precision.Triumph;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.AxiomArcanist;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.ManaflowBand;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.NimbusCloak;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.Demolish;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.FontOfLife;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.ShieldBash;
+import dev.ixpu.leaguemechanics.rune.slots.domination.GrislyMementos;
+import dev.ixpu.leaguemechanics.rune.slots.domination.SixthSense;
+import dev.ixpu.leaguemechanics.rune.slots.domination.RelentlessHunter;
+import dev.ixpu.leaguemechanics.rune.slots.precision.CoupDeGrace;
+import dev.ixpu.leaguemechanics.rune.slots.precision.CutDown;
+import dev.ixpu.leaguemechanics.rune.slots.precision.LastStand;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.Overgrowth;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.Revitalize;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.Unflinching;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.GatheringStorm;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.Scorch;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.WaterWalking;
+import dev.ixpu.leaguemechanics.rune.slots.domination.TreasureHunter;
+import dev.ixpu.leaguemechanics.rune.slots.domination.UltimateHunter;
+import dev.ixpu.leaguemechanics.rune.slots.precision.LegendAlacrity;
+import dev.ixpu.leaguemechanics.rune.slots.precision.LegendBloodline;
+import dev.ixpu.leaguemechanics.rune.slots.precision.LegendHaste;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.BonePlating;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.Conditioning;
+import dev.ixpu.leaguemechanics.rune.slots.resolve.SecondWind;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.AbsoluteFocus;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.Celerity;
+import dev.ixpu.leaguemechanics.rune.slots.sorcery.Transcendence;
+
 import java.util.Objects;
 
 
@@ -89,6 +112,7 @@ public class LeagueMechanics extends JavaPlugin {
     private RuneManager runeManager;
     private ItemStatsManager itemStatsManager;
     private RunePersistence runePersistence;
+    private dev.ixpu.leaguemechanics.dialog.RuneDialogs runeDialogs;
     private MySQLManager mySQLManager;
     private PlayerStatsListener playerStatsListener;
     private PlayerEventListener playerEventListener;
@@ -146,6 +170,16 @@ public class LeagueMechanics extends JavaPlugin {
         ClassAbilitiesRegistry.getInstance().register(new Inspire(this));
         ClassAbilitiesRegistry.getInstance().register(new Meditate(this));
         ClassAbilitiesRegistry.getInstance().register(new BattleRoar(this));
+
+        SpellCastingManager summonerSpells = SpellCastingManager.getInstance();
+        summonerSpells.register(new dev.ixpu.leaguemechanics.entity.player.spells.Flash(this));
+        summonerSpells.register(new dev.ixpu.leaguemechanics.entity.player.spells.Ghost(this));
+        summonerSpells.register(new dev.ixpu.leaguemechanics.entity.player.spells.Heal(this));
+        summonerSpells.register(new dev.ixpu.leaguemechanics.entity.player.spells.Cleanse(this));
+        summonerSpells.register(new dev.ixpu.leaguemechanics.entity.player.spells.Barrier(this));
+        summonerSpells.register(new dev.ixpu.leaguemechanics.entity.player.spells.Exhaust(this));
+        summonerSpells.register(new dev.ixpu.leaguemechanics.entity.player.spells.Smite(this));
+        summonerSpells.register(new dev.ixpu.leaguemechanics.entity.player.spells.Ignite(this));
         registerRunes();
         registerCommands();
         registerRegenTask();
@@ -160,6 +194,7 @@ public class LeagueMechanics extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(dashListener, this);
         Bukkit.getPluginManager().registerEvents(new dev.ixpu.leaguemechanics.listener.ClassPassiveListener(this), this);
         Bukkit.getPluginManager().registerEvents(new ClassAbilitiesListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new SpellCastingListener(this), this);
         Bukkit.getPluginManager().registerEvents(ItemShopManager.getInstance(), this);
         dev.ixpu.leaguemechanics.manager.PartyManager.getInstance().enable(this);
 
@@ -247,6 +282,20 @@ public class LeagueMechanics extends JavaPlugin {
         return runePersistence;
     }
 
+    /** The rune dialog menu, null when the server has no dialog API (before Paper 1.21.7). */
+    public dev.ixpu.leaguemechanics.dialog.RuneDialogs getRuneDialogs() {
+        return runeDialogs;
+    }
+
+    private static boolean isDialogApiAvailable() {
+        try {
+            Class.forName("io.papermc.paper.dialog.Dialog");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
     public CommandHandler getCommandHandler() {
         return commandHandler;
     }
@@ -291,6 +340,16 @@ public class LeagueMechanics extends JavaPlugin {
         CommandTabCompletions tabCompleter = new CommandTabCompletions(runeRegistry);
         Objects.requireNonNull(getCommand("leaguemechanics")).setExecutor(commandHandler);
         Objects.requireNonNull(getCommand("leaguemechanics")).setTabCompleter(tabCompleter);
+
+        if (isDialogApiAvailable()) {
+            runeDialogs = new dev.ixpu.leaguemechanics.dialog.RuneDialogs(this);
+        } else {
+            getLogger().warning("The rune dialog menu needs Paper 1.21.7 or newer, use /lm runes select instead.");
+        }
+        org.bukkit.command.PluginCommand runeSelectionCommand = getCommand("runeselection");
+        if (runeSelectionCommand != null) {
+            runeSelectionCommand.setExecutor(new dev.ixpu.leaguemechanics.command.RuneDialogCommand(this));
+        }
 
         org.bukkit.command.PluginCommand partyCommand = getCommand("party");
         if (partyCommand != null) {
@@ -458,6 +517,65 @@ public class LeagueMechanics extends JavaPlugin {
         FirstStrike firstStrike = new FirstStrike(config, this, playerEventListener);
         loadRuneCooldown(firstStrike, "runes.keystones.inspiration.first-strike.cooldown");
         runeRegistry.registerRune(firstStrike);
+
+        // Primary slot 1 - Domination
+        runeRegistry.registerRune(new CheapShot(config, playerEventListener));
+        runeRegistry.registerRune(new TasteOfBlood(config, playerEventListener));
+        runeRegistry.registerRune(new SuddenImpact(config, playerEventListener));
+
+        // Primary slot 1 - Precision
+        runeRegistry.registerRune(new AbsorbLife(config, playerEventListener));
+        runeRegistry.registerRune(new Triumph(config, playerEventListener));
+        runeRegistry.registerRune(new PresenceOfMind(config, playerEventListener));
+
+        // Primary slot 1 - Sorcery
+        runeRegistry.registerRune(new AxiomArcanist(config, playerEventListener));
+        runeRegistry.registerRune(new ManaflowBand(config, playerEventListener));
+        runeRegistry.registerRune(new NimbusCloak(config, playerEventListener));
+
+        // Primary slot 1 - Resolve
+        runeRegistry.registerRune(new Demolish(config, playerEventListener));
+        runeRegistry.registerRune(new FontOfLife(config, playerEventListener));
+        runeRegistry.registerRune(new ShieldBash(config, playerEventListener));
+
+        // Primary slot 2 - Domination
+        runeRegistry.registerRune(new SixthSense(config, playerEventListener));
+        runeRegistry.registerRune(new GrislyMementos(config, playerEventListener));
+
+        // Primary slot 3 - Domination
+        runeRegistry.registerRune(new TreasureHunter(config, playerEventListener));
+        runeRegistry.registerRune(new RelentlessHunter(config, playerEventListener));
+        runeRegistry.registerRune(new UltimateHunter(config, playerEventListener));
+
+        // Primary slot 3 - Precision
+        runeRegistry.registerRune(new CoupDeGrace(config, playerEventListener));
+        runeRegistry.registerRune(new CutDown(config, playerEventListener));
+        runeRegistry.registerRune(new LastStand(config, playerEventListener));
+
+        // Primary slot 3 - Sorcery
+        runeRegistry.registerRune(new Scorch(config, playerEventListener));
+        runeRegistry.registerRune(new WaterWalking(config, playerEventListener));
+        runeRegistry.registerRune(new GatheringStorm(config, playerEventListener));
+
+        // Primary slot 3 - Resolve
+        runeRegistry.registerRune(new Overgrowth(config, playerEventListener));
+        runeRegistry.registerRune(new Revitalize(config, playerEventListener));
+        runeRegistry.registerRune(new Unflinching(config, playerEventListener));
+
+        // Primary slot 2 - Precision
+        runeRegistry.registerRune(new LegendAlacrity(config, playerEventListener));
+        runeRegistry.registerRune(new LegendHaste(config, playerEventListener));
+        runeRegistry.registerRune(new LegendBloodline(config, playerEventListener));
+
+        // Primary slot 2 - Sorcery
+        runeRegistry.registerRune(new Transcendence(config, playerEventListener));
+        runeRegistry.registerRune(new Celerity(config, playerEventListener));
+        runeRegistry.registerRune(new AbsoluteFocus(config, playerEventListener));
+
+        // Primary slot 2 - Resolve
+        runeRegistry.registerRune(new Conditioning(config, playerEventListener));
+        runeRegistry.registerRune(new SecondWind(config, playerEventListener));
+        runeRegistry.registerRune(new BonePlating(config, playerEventListener));
 
         getLogger().info(() -> "Registered " + runeRegistry.getAllRunes().size() + " runes");
     }

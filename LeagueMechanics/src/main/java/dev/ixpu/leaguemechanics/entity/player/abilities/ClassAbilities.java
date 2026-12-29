@@ -60,6 +60,10 @@ public abstract class ClassAbilities {
         return 0.0;
     }
 
+    /**
+     * Abilities with an active state. The cooldown itself always starts at the cast (the item shows it right
+     * away), this only keeps the ability locked and tracks the active state until the effect is over.
+     */
     public boolean startsCooldownAfterEffect() {
         return plugin.getConfig().getBoolean("skills." + id + ".cooldown-after-effect", false);
     }

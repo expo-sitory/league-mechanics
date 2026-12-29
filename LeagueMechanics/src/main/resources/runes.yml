@@ -112,3 +112,225 @@ runes:
       storm-raider-surge:
         damage-percent-threshold: 20.0
         cooldown: 25 # seconds
+
+
+  # ============================= #
+  #        PRIMARY SLOT RUNES     #
+  # ============================= #
+  # Values marked "x levelBonus" are multiplied by DamageManager.levelBasedBonusForLevel (1.07 - 1.90)
+
+  primary-slots:
+
+    domination:
+
+      slot-1:
+
+        cheap-shot:
+          base-true-damage: 10 # x levelBonus - bonus true damage to a crowd controlled target
+          cooldown: 4 # seconds
+
+        taste-of-blood:
+          base-heal: 4 # x levelBonus - heal when damaging a target, not at full health
+          cooldown: 20 # seconds
+
+        sudden-impact:
+          base-true-damage: 5 # x levelBonus - bonus true damage after dash / double jump
+          window-seconds: 2 # seconds after dash / double jump
+          cooldown: 20 # seconds
+
+
+      slot-2:
+
+        sixth-sense:
+          range: 20 # blocks, notifies when an enemy player with the invisibility effect is in range
+          cooldown: 30 # seconds
+
+        grisly-mementos:
+          cooldown-reduction-percent: 20 # % of the remaining time of every active cooldown
+          cooldown: 60 # seconds
+
+
+      slot-3:
+
+        # Bounty Hunter stacks come from the player's KDA kills, up to max-stacks (never cleared on death)
+
+        treasure-hunter:
+          max-stacks: 5
+          money-per-stack: 50 # Vault money gained on a player kill, 250 at 5 stacks
+
+        relentless-hunter:
+          max-stacks: 5
+          movement-speed-per-stack: 3 # percent points, 15 at 5 stacks
+
+        ultimate-hunter:
+          max-stacks: 5
+          ability-haste-per-stack: 6 # 30 at 5 stacks
+
+    precision:
+
+      slot-1:
+
+        absorb-life:
+          base-heal: 5 # x levelBonus - heal on kill (players and mobs)
+          cooldown: 20 # seconds
+
+        triumph:
+          max-health-percent: 2.5 # % of max health healed on takedown
+          missing-health-percent: 5 # % of missing health healed on takedown
+          cooldown: 20 # seconds
+
+        presence-of-mind:
+          saturation-restored: 20 # restored to food level and saturation on takedown
+          cooldown: 20 # seconds
+
+
+      slot-2:
+
+        # Legend stacks: every takedown (KDA kills + assists) is worth 1 stack per takedowns-per-stack, up to max-stacks
+
+        legend-alacrity:
+          max-stacks: 15
+          takedowns-per-stack: 1
+          attack-speed-at-max-stacks: 18 # % bonus attack speed, scales linearly with stacks
+
+        legend-haste:
+          max-stacks: 15
+          takedowns-per-stack: 1
+          ability-haste-at-max-stacks: 15 # scales linearly with stacks
+
+        legend-bloodline:
+          max-stacks: 15
+          takedowns-per-stack: 1
+          life-steal-per-stack: 0.45 # % life steal per stack (6.75% at 15 stacks)
+
+
+      slot-3:
+
+        coup-de-grace:
+          damage-percent: 8 # bonus damage to targets below the threshold
+          health-threshold-percent: 40 # target max health
+          duration-seconds: 10 # starts when you hit a target below the threshold
+          cooldown: 20 # seconds, starts when the duration expires
+
+        cut-down:
+          damage-percent: 8 # bonus damage to targets above the threshold
+          health-threshold-percent: 60 # target max health
+          duration-seconds: 10 # starts when you hit a target above the threshold
+          cooldown: 20 # seconds, starts when the duration expires
+
+        last-stand:
+          low-health-threshold-percent: 60 # your max health
+          low-health-damage-percent: 5
+          critical-health-threshold-percent: 30 # your max health
+          critical-health-damage-percent: 11
+          duration-seconds: 10 # starts when you hit a target below the low threshold, refreshed on each hit below it
+          cooldown: 20 # seconds, starts when the duration expires
+
+    sorcery:
+
+      slot-1:
+
+        axiom-arcanist:
+          bonus-percent: 12 # % increase to class ability damage, party healing and party shielding
+          cooldown: 10 # seconds, only starts when an effect was amplified
+
+        manaflow-band:
+          hunger-bars: 10 # 1 bar = 2 food points, granted when a class ability applied crowd control
+          cooldown: 40 # seconds
+
+        nimbus-cloak:
+          base-movement-speed: 15 # x levelBonus - decays linearly to 0
+          decay-seconds: 3 # seconds
+          cooldown: 20 # seconds
+
+
+      slot-2:
+
+        transcendence:
+          first-ability-haste-level: 5 # league level
+          first-ability-haste: 5
+          second-ability-haste-level: 8 # league level
+          second-ability-haste: 5
+          takedown-level: 11 # league level, takedowns on players shorten active cooldowns
+          takedown-cooldown-reduction-percent: 20 # % of the remaining time of every active cooldown
+          cooldown: 30 # seconds, cooldown of the takedown effect
+
+        celerity:
+          bonus-movement-speed: 17 # percent points, same unit as item movement speed
+
+        absolute-focus:
+          adaptive-damage-percent: 1.8 # x levelBonus - % increase to adaptive damage
+
+
+      slot-3:
+
+        scorch:
+          inflame-seconds: 3 # inflame debuff on players hit by a damaging class ability
+          cooldown: 10 # seconds
+
+        water-walking:
+          radius: 2 # blocks around the player that get a client-side surface
+          material: ICE # client-side block shown on the water, no real blocks are changed
+
+        gathering-storm:
+          max-stacks: 9
+          max-adaptive-damage-percent: 4 # bonus adaptive damage at max stacks, scales with stacks
+          expire-after-seconds: 5 # without attacking, then stacks expire one by one
+          expire-interval-seconds: 1 # time between stacks expiring
+
+    resolve:
+
+      slot-1:
+
+        demolish:
+          blocks-per-stack: 10 # blocks broken per stack, 3 stacks (max) trigger the haste
+          haste-seconds: 10 # refreshed on every block break while active
+          haste-amplifier: 1 # 1 = Haste II
+          cooldown: 60 # seconds, starts when the haste expires
+
+        font-of-life:
+          absorption-hearts: 20 # granted to you and party members in range
+          range: 10 # blocks
+          duration-seconds: 20 # seconds before the absorption is removed
+          cooldown: 30 # seconds
+
+        shield-bash:
+          bonus-ad-percent: 20 # % bonus AD during the window
+          window-seconds: 2.5 # seconds after blocking an attack with a shield
+          cooldown: 30 # seconds, starts after a successful hit or when the window expires
+
+      slot-2:
+
+        conditioning:
+          windup-seconds: 15 # starts when you hit a target or take damage
+          active-seconds: 10 # refreshed whenever you attack or get damaged
+          armor: 40
+          magic-resist: 40
+          cooldown: 20 # seconds, starts when the active phase expires
+
+        second-wind:
+          missing-health-percent: 2 # % of missing health restored over the duration
+          duration-seconds: 5 # refreshed whenever you take damage from a player
+          cooldown: 20 # seconds, starts when the effect expires
+
+        bone-plating:
+          damage-reduction-percent: 30 # x levelBonus - on the next attacks from the player that hit you
+          attacks: 3
+          window-seconds: 7
+          cooldown: 55 # seconds, starts after all attacks were received or the window expired
+
+      slot-3:
+
+        overgrowth:
+          max-stacks: 5
+          takedowns-per-stack: 1 # KDA kills + assists, never cleared by dying
+          health-regen-per-stack: 3 # health regen stat
+
+        revitalize:
+          healing-multiplier: 5 # healing multiplier stat, percent points like item healing multiplier
+          received-bonus-percent: 10 # healing and shielding received while below the threshold
+          health-threshold-percent: 40 # your max health
+
+        unflinching:
+          armor: 40 # while affected by crowd control
+          magic-resist: 40

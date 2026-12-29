@@ -1,21 +1,16 @@
 package dev.ixpu.leaguemechanics.entity.player;
 
 import dev.ixpu.leaguemechanics.LeagueMechanics;
-import dev.ixpu.leaguemechanics.manager.ClassAbilitiesManager;
-import dev.ixpu.leaguemechanics.manager.ItemStatsManager;
+import dev.ixpu.leaguemechanics.manager.*;
 import dev.ixpu.leaguemechanics.rune.paths.precision.LethalTempo;
 import dev.ixpu.leaguemechanics.rune.paths.domination.HailOfBlades;
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
-import dev.ixpu.leaguemechanics.manager.BuffManager;
-import dev.ixpu.leaguemechanics.manager.AbilityEffectManager;
-import dev.ixpu.leaguemechanics.manager.DebuffManager;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.debuff.DebuffType;
 import dev.ixpu.leaguemechanics.item.passives.ItemPassivesRegistry;
 import dev.ixpu.leaguemechanics.item.passives.basic.dark_seal;
 import dev.ixpu.leaguemechanics.rune.shards.ShardStats;
 import dev.ixpu.leaguemechanics.rune.shards.RuneShard;
 
-import dev.ixpu.leaguemechanics.entity.player.abilities.ClassAbilities;
 import dev.ixpu.leaguemechanics.util.ActionBarEntry;
 import dev.ixpu.leaguemechanics.util.Icons;
 import org.bukkit.entity.Player;
@@ -36,6 +31,7 @@ public class PlayerStats {
     private static final double BASE_HEALING_MULTIPLIER = 1.0;
 
     private double temporaryADModification = 0.0;
+    private double temporaryADPercentModification = 0.0;
     private double temporaryAPModification = 0.0;
 
     private double temporaryARModification = 0.0;
@@ -109,7 +105,8 @@ public class PlayerStats {
     public double getPlayerHR(Player player) {
         ItemStatsManager itemStatsManager = LeagueMechanics.getInstance().getStatsManager();
         return itemStatsManager.getItemHR(player) + getRuneShards(player).getHealthRegen()
-                + BuffManager.getInstance().getBonus(player, BuffManager.Stat.HR);
+                + BuffManager.getInstance().getBonus(player, BuffManager.Stat.HR)
+                + getRuneHealthRegen(player);
     }
 
 
@@ -126,7 +123,8 @@ public class PlayerStats {
             itemAD += itemStatsManager.getItemAD(player);
         }
         double totalAD = Math.max(0, (baseAD + itemAD + temporaryADModification) * (1.0 + enchantAD)
-                * BuffManager.getInstance().getMultiplier(player, BuffManager.Stat.AD));
+                * BuffManager.getInstance().getMultiplier(player, BuffManager.Stat.AD)
+                * (1.0 + temporaryADPercentModification / 100.0));
 
         if (player.hasPotionEffect(PotionEffectType.WEAKNESS)) {
             int amplifier = player.getPotionEffect(PotionEffectType.WEAKNESS).getAmplifier();
@@ -202,6 +200,7 @@ public class PlayerStats {
                 if (rune == null) {
                     continue;
                 }
+                runeAS += rune.getBonusAttackSpeed(player);
                 if (rune instanceof LethalTempo lethalTempo) {
                     runeAS += lethalTempo.getActiveASBonus(player);
                 }
@@ -226,7 +225,7 @@ public class PlayerStats {
         if (itemStatsManager != null) {
             itemAR += itemStatsManager.getItemAR(player);
         }
-        double totalAR = baseAR + itemAR + temporaryARModification;
+        double totalAR = baseAR + itemAR + temporaryARModification + getRuneArmor(player);
         totalAR = totalAR * getProtectionARBonus(player);
         totalAR *= BuffManager.getInstance().getMultiplier(player, BuffManager.Stat.AR);
         totalAR *= AbilityEffectManager.getInstance().getArmorMultiplier(player);
@@ -247,7 +246,7 @@ public class PlayerStats {
         if (itemStatsManager != null) {
             itemMR += itemStatsManager.getItemMR(player);
         }
-        double totalMR = baseMR + itemMR + temporaryMRModification;
+        double totalMR = baseMR + itemMR + temporaryMRModification + getRuneMagicResist(player);
         totalMR = totalMR * getProtectionMRBonus(player);
         totalMR *= BuffManager.getInstance().getMultiplier(player, BuffManager.Stat.MR);
 
@@ -278,6 +277,7 @@ public class PlayerStats {
             totalMS += (speedEffectBonus * 100);
             totalMS += itemMS + shardsMS;
             totalMS += temporaryMSModification;
+            totalMS += getRuneMovementSpeed(player);
             totalMS += BuffManager.getInstance().getBonus(player, BuffManager.Stat.MS);
             totalMS += ClassPassives.getMovementSpeedBonus(player);
             totalMS += AbilityEffectManager.getInstance().getMovementSpeedBonus(player);
@@ -293,8 +293,72 @@ public class PlayerStats {
         return itemStatsManager.getItemCC(player);
     }
 
+    /** Ability haste granted by the equipped runes. */
+    public double getRuneAbilityHaste(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusAbilityHaste(player));
+    }
+
+    /** Movement speed (percent points) granted by the equipped runes. */
+    public double getRuneMovementSpeed(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusMovementSpeed(player));
+    }
+
+    /** Adaptive damage percent granted by the equipped runes. */
+    public double getRuneAdaptiveDamagePercent(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusAdaptiveDamagePercent(player));
+    }
+
+    /** Flat armor granted by the equipped runes. */
+    public double getRuneArmor(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusArmor(player));
+    }
+
+    /** Flat magic resist granted by the equipped runes. */
+    public double getRuneMagicResist(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusMagicResist(player));
+    }
+
+    /** Health regen stat granted by the equipped runes. */
+    public double getRuneHealthRegen(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusHealthRegen(player));
+    }
+
+    /** Healing multiplier stat (percent points) granted by the equipped runes. */
+    public double getRuneHealingMultiplier(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusHealingMultiplier(player));
+    }
+
+    /** Extra percent on healing and shielding received, granted by the equipped runes. */
+    public double getRuneHealingReceivedPercent(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusHealingReceivedPercent(player));
+    }
+
+    /** Life steal in percent granted by the equipped runes. */
+    public double getRuneLifeSteal(Player player) {
+        return sumRuneBonus(player, rune -> rune.getBonusLifeSteal(player));
+    }
+
+    private double sumRuneBonus(Player player, java.util.function.ToDoubleFunction<CooldownHandler> getter) {
+        var runeManager = LeagueMechanics.getInstance().getRuneManager();
+        if (runeManager == null) {
+            return 0.0;
+        }
+        PlayerRuneData runeData = runeManager.getPlayerRuneData(player);
+        if (runeData == null) {
+            return 0.0;
+        }
+        double total = 0.0;
+        for (CooldownHandler rune : runeData.getAllRunes()) {
+            if (rune != null) {
+                total += getter.applyAsDouble(rune);
+            }
+        }
+        return total;
+    }
+
     public double getPlayerCH(Player player) {
-        double shardsCH = getRuneShards(player).getCooldownHaste() + BuffManager.getInstance().getBonus(player, BuffManager.Stat.CH);
+        double shardsCH = getRuneShards(player).getCooldownHaste() + BuffManager.getInstance().getBonus(player, BuffManager.Stat.CH)
+                + getRuneAbilityHaste(player);
         ItemStatsManager itemStatsManager = LeagueMechanics.getInstance().getStatsManager();
         if (itemStatsManager == null) {
             return shardsCH;
@@ -402,6 +466,15 @@ public class PlayerStats {
         this.temporaryMRModification += amount;
     }
 
+    /** Percentage bonus applied to the final AD (20 = +20% AD). Used by runes such as Shield Bash. */
+    public void setTemporaryADPercentModification(double percent) {
+        this.temporaryADPercentModification = percent;
+    }
+
+    public double getTemporaryADPercentModification() {
+        return temporaryADPercentModification;
+    }
+
     public void setTemporaryMSModification(double value) {
         this.temporaryMSModification = value;
     }
@@ -425,7 +498,9 @@ public class PlayerStats {
     public double getHealingMultiplier(Player player) {
         ItemStatsManager itemStatsManager = LeagueMechanics.getInstance().getStatsManager();
         double itemHM = itemStatsManager != null ? itemStatsManager.getItemHM(player) : 0;
-        return BASE_HEALING_MULTIPLIER * (1.0 + itemHM / 100.0) * BuffManager.getInstance().getHealingMultiplier(player);
+        double runeHM = getRuneHealingMultiplier(player);
+        double receivedFactor = 1.0 + getRuneHealingReceivedPercent(player) / 100.0;
+        return BASE_HEALING_MULTIPLIER * (1.0 + (itemHM + runeHM) / 100.0) * BuffManager.getInstance().getHealingMultiplier(player) * receivedFactor;
     }
 
     public boolean hasGrievousWounds(Player player) {
@@ -473,26 +548,11 @@ public class PlayerStats {
         entries.addAll(DebuffManager.getInstance().getActionBarEntries(player));
         entries.addAll(BuffManager.getInstance().getActionBarEntries(player));
         entries.addAll(AbilityEffectManager.getInstance().getActionBarEntries(player));
-
-        dev.ixpu.leaguemechanics.manager.ItemPassivesManager passiveManager =
-                dev.ixpu.leaguemechanics.manager.ItemPassivesManager.getInstance();
-        if (passiveManager != null) {
-            for (String passiveId : new String[]{"hextech-alternator", "scouts-slingshot", "hexdrinker", "bamis-cinder", "verdant-barrier"}) {
-                addCooldownEntry(entries, "passive:" + passiveId, Icons.get("items." + passiveId),
-                        passiveManager.getRemainingCooldownSeconds(player, passiveId));
-            }
-        }
+        entries.addAll(SpellCastingManager.getInstance().getActionBarEntries(player));
 
         addCooldownEntry(entries, "class:support_transfer", Icons.get("passives.soraka_astral"), ClassPassives.getSupportTransferCooldownSeconds(player));
         addCooldownEntry(entries, "class:mage_absorb", Icons.get("passives.malzahar_void_shift"), ClassPassives.getMageAbsorbCooldownSeconds(player));
         addCooldownEntry(entries, "class:assassin_recall", Icons.get("passives.assassin_shadow_recall"), ClassPassives.getAssassinRecallCooldownSeconds(player));
-
-        ClassAbilitiesManager classSkills = ClassAbilitiesManager.getInstance();
-        ClassAbilities selectedSkill = classSkills.getSelectedSkill(player);
-        if (selectedSkill != null) {
-            addCooldownEntry(entries, "skill:" + selectedSkill.getId(), Icons.get(selectedSkill.getIconKey()),
-                    classSkills.getRemainingCooldownSeconds(player, selectedSkill));
-        }
 
         long now = System.nanoTime();
         Set<String> active = new HashSet<>();

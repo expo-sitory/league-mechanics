@@ -5,6 +5,7 @@ import dev.ixpu.leaguemechanics.entity.mob.MobStats;
 import dev.ixpu.leaguemechanics.entity.player.PlayerStats;
 import dev.ixpu.leaguemechanics.item.passives.ItemPassivesRegistry;
 import dev.ixpu.leaguemechanics.rune.shards.ShardStats;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.util.ItemModifier;
 
 import org.bukkit.entity.Player;
@@ -146,7 +147,10 @@ public class DamageManager {
             baseDamage = procTrueDamage;
 
         } else if (isAdaptiveDamage) {
-            double adaptive = runesAdaptive * levelBasedBonusForLevel(leagueLevel);
+            double adaptiveRunePercent = isPlayerSource
+                    ? PlayerStats.getOrCreate((Player) source).getRuneAdaptiveDamagePercent((Player) source)
+                    : 0.0;
+            double adaptive = runesAdaptive * levelBasedBonusForLevel(leagueLevel) * (1.0 + adaptiveRunePercent / 100.0);
             boolean preferMagic = itemAP > itemAD;
             this.prefersMagic = preferMagic;
             baseDamage = applyResistance(adaptive, preferMagic, targetAR, targetMR, apenFlat, apenPercent, mpenFlat, mpenPercent);
@@ -211,6 +215,54 @@ public class DamageManager {
         } else {
             return BASE_MULTIPLIER;
         }
+    }
+
+    /**
+     * Lets the attacker's runes react to (and increase) damage they are about to deal, for example
+     * Coup de Grace. Used for basic attacks, projectiles and ability damage, right before the damage is applied.
+     *
+     * @return the damage that should be dealt
+     */
+    public static double applyOutgoingPlayerDamageRunes(Player attacker, org.bukkit.entity.LivingEntity target, double damage) {
+        var runeManager = LeagueMechanics.getInstance().getRuneManager();
+        if (runeManager == null) {
+            return damage;
+        }
+        dev.ixpu.leaguemechanics.entity.player.PlayerRuneData runeData = runeManager.getPlayerRuneData(attacker);
+        if (runeData == null) {
+            return damage;
+        }
+        double result = damage;
+        for (CooldownHandler rune : runeData.getAllRunes()) {
+            if (rune != null) {
+                result = rune.modifyOutgoingDamage(attacker, target, result);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Lets the victim's runes react to (and reduce) damage a player is about to deal to them, for example
+     * Bone Plating. Used for basic attacks, projectiles and ability damage, right before the damage is applied.
+     *
+     * @return the damage the victim should take
+     */
+    public static double applyIncomingPlayerDamageRunes(Player victim, Player attacker, double damage) {
+        var runeManager = LeagueMechanics.getInstance().getRuneManager();
+        if (runeManager == null) {
+            return damage;
+        }
+        dev.ixpu.leaguemechanics.entity.player.PlayerRuneData runeData = runeManager.getPlayerRuneData(victim);
+        if (runeData == null) {
+            return damage;
+        }
+        double result = damage;
+        for (CooldownHandler rune : runeData.getAllRunes()) {
+            if (rune != null) {
+                result = rune.modifyIncomingPlayerDamage(victim, attacker, result);
+            }
+        }
+        return result;
     }
 
     public double getTargetAR(Entity target) {

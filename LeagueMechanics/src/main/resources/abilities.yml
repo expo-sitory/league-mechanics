@@ -155,3 +155,39 @@ skills:
     window-seconds: 3
     movement-speed: 50
     dome-radius: 5
+
+summoner-spells:
+  flash:
+    cooldown-seconds: 300 # base cooldown, reduced by the level bonus percent (1.07% to 1.90%) like every spell
+    range: 8 # blocks, horizontal only
+    max-wall-thickness: 7 # blocks it can pass through
+  ghost:
+    cooldown-seconds: 240
+    movement-speed: 24 # x level bonus
+    duration-seconds: 10
+  heal:
+    cooldown-seconds: 240
+    hearts: 20 # x level bonus, healed to you and party members in range
+    radius: 5
+    movement-speed: 30 # given to everyone healed
+    movement-speed-seconds: 1
+  cleanse:
+    cooldown-seconds: 240
+    tenacity: 75
+    tenacity-seconds: 3
+  barrier:
+    cooldown-seconds: 180
+    absorption-hearts: 20
+    duration-seconds: 2.5
+  exhaust:
+    cooldown-seconds: 210
+    slow-percent: 40
+    slow-seconds: 3
+  smite:
+    cooldown-seconds: 90
+    mob-hearts: 30 # true damage to mobs
+    player-hearts: 5 # true damage to players
+  ignite:
+    cooldown-seconds: 180
+    duration-seconds: 5 # inflame and grievous wounds
+    fire-seconds: 5 # vanilla fire

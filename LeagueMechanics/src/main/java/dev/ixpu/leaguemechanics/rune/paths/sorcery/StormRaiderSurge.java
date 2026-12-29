@@ -2,7 +2,7 @@ package dev.ixpu.leaguemechanics.rune.paths.sorcery;
 
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.listener.PlayerEventListener;
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.rune.paths.RunePath;
 import dev.ixpu.leaguemechanics.rune.slots.RuneSlot;
 import dev.ixpu.leaguemechanics.entity.player.PlayerStats;

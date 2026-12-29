@@ -128,7 +128,7 @@ public class ShieldOfDurand extends ClassAbilities {
         double seconds = effects.getDurationSeconds(AbilityEffectType.SHIELD_OF_DURAND);
         return List.of(
                 "§7You hold to charge a defensive stance, slowing yourself by §f",
-                trim(getChargeSlowPercent()) + ". §7Your range grows from §f" + trim(getStartRange()) + "§7 to a max of §f" + trim(getRange()) + " blocks§7. Release to",
+                "§7" + trim(getChargeSlowPercent()) + "%. §7Your range grows from §f" + trim(getStartRange()) + "§7 to a max of §f" + trim(getRange()) + " blocks§7. Release to",
                 "§7gain §f+" + trim(armor) + "% armor§7 for §f" + trim(seconds) + "s§7, taunt mobs,§7 and stun",
                 "§7non-partied players for §f" + trim(getStunSeconds()) + " seconds§7."
         );

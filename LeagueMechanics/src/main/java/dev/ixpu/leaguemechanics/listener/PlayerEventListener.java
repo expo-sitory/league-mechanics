@@ -11,8 +11,8 @@ import dev.ixpu.leaguemechanics.manager.CritManager;
 import dev.ixpu.leaguemechanics.entity.player.PlayerRuneData;
 import dev.ixpu.leaguemechanics.entity.player.PlayerStats;
 
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
-import dev.ixpu.leaguemechanics.rune.RuneCooldownGate;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownGate;
 import dev.ixpu.leaguemechanics.util.RuneRegistry;
 import dev.ixpu.leaguemechanics.rune.shards.RuneShard;
 
@@ -23,13 +23,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.*;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.inventory.ItemStack;
 
 import dev.ixpu.leaguemechanics.util.RunePersistence;
 import java.util.UUID;
 
 
-public class PlayerEventListener implements Listener, RuneCooldownGate {
+public class PlayerEventListener implements Listener, CooldownGate {
 
     private final RuneManager runeManager;
     private final RuneRegistry runeRegistry;
@@ -50,6 +49,10 @@ public class PlayerEventListener implements Listener, RuneCooldownGate {
         this.playerStatsListener = playerStatsListener;
         this.playerInventoryListener = new PlayerInventoryListener(plugin, playerStatsListener);
         this.plugin = plugin;
+    }
+
+    public void applyMovementSpeed(Player player) {
+        playerStatsListener.applyMovementSpeedModifier(player);
     }
 
     public void applyPlayerStats(Player player) {
@@ -82,6 +85,8 @@ public class PlayerEventListener implements Listener, RuneCooldownGate {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
         runeManager.loadPlayerRunes(player);
+        org.bukkit.Bukkit.getScheduler().runTaskLater(dev.ixpu.leaguemechanics.LeagueMechanics.getInstance(),
+                () -> dev.ixpu.leaguemechanics.manager.ItemPassivesManager.getInstance().syncItemCooldowns(player), 10L);
         dev.ixpu.leaguemechanics.entity.player.PlayerClass.loadPlayerClass(player);
         UUID uuid = player.getUniqueId();
         String[] shardNames = runePersistence.loadRuneShards(uuid);

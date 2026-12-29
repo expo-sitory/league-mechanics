@@ -1,5 +1,6 @@
 package dev.ixpu.leaguemechanics.entity.player.abilities.mage;
 
+import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityCastType;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClassType;
 import dev.ixpu.leaguemechanics.entity.player.abilities.ClassAbilities;
@@ -213,7 +214,15 @@ public class Riftwalk extends ClassAbilities {
             DamageManager damage = new DamageManager(plugin.getStatsManager());
             damage.enableOnlyAP();
             damage.enableItemProc();
-            entity.damage(damage.DamageCalculation(caster, entity, 0, 0, 0, scaled));
+            double dealt = damage.DamageCalculation(caster, entity, 0, 0, 0, AbilityCastType.amplify(caster, scaled));
+            dealt = DamageManager.applyOutgoingPlayerDamageRunes(caster, entity, dealt);
+            if (entity instanceof Player victim) {
+                dealt = DamageManager.applyIncomingPlayerDamageRunes(victim, caster, dealt);
+            }
+            entity.damage(dealt);
+            if (entity instanceof Player damagedPlayer) {
+                AbilityCastType.markDamagedPlayer(damagedPlayer);
+            }
             entity.getWorld().spawnParticle(Particle.DUST, entity.getLocation().add(0, entity.getHeight() / 2.0, 0),
                     12, 0.3, 0.4, 0.3, 0, RIFT);
         }

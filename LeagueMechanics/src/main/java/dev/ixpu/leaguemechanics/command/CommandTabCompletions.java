@@ -2,6 +2,7 @@ package dev.ixpu.leaguemechanics.command;
 
 import dev.ixpu.leaguemechanics.manager.BuffManager;
 import dev.ixpu.leaguemechanics.buff.BuffType;
+import dev.ixpu.leaguemechanics.manager.SpellCastingManager;
 import dev.ixpu.leaguemechanics.util.RuneRegistry;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -40,7 +41,26 @@ public class CommandTabCompletions implements org.bukkit.command.TabCompleter {
             completions.add("inspect");
             completions.add("party");
             completions.add("dash");
+            completions.add("spell");
             return filter(completions, args[0]);
+        }
+
+        if (args[0].equalsIgnoreCase("spell")) {
+            if (args.length == 2) {
+                completions.addAll(List.of("select", "clear", "list"));
+                return filter(completions, args[1]);
+            }
+            if (args.length == 3 && (args[1].equalsIgnoreCase("select") || args[1].equalsIgnoreCase("clear"))) {
+                completions.addAll(List.of("1", "2"));
+                return filter(completions, args[2]);
+            }
+            if (args.length == 4 && args[1].equalsIgnoreCase("select")) {
+                for (dev.ixpu.leaguemechanics.entity.player.spells.SummonerSpell spell : SpellCastingManager.getInstance().all()) {
+                    completions.add(spell.getId());
+                }
+                return filter(completions, args[3]);
+            }
+            return new ArrayList<>();
         }
 
         if (args[0].equalsIgnoreCase("givebuff") && player.hasPermission("leaguemechanics.admin")) {

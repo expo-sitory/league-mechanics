@@ -11,11 +11,11 @@ import dev.ixpu.leaguemechanics.entity.player.PlayerStats;
 
 import dev.ixpu.leaguemechanics.manager.*;
 
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.entity.player.ClassPassives;
 import dev.ixpu.leaguemechanics.entity.player.abilities.fighter.HollowedMist;
 import dev.ixpu.leaguemechanics.entity.player.skills.Parry;
-import dev.ixpu.leaguemechanics.rune.RuneCooldownGate;
+import dev.ixpu.leaguemechanics.util.CooldownGate;
 import dev.ixpu.leaguemechanics.debuff.DebuffType;
 import dev.ixpu.leaguemechanics.rune.paths.domination.HailOfBlades;
 import dev.ixpu.leaguemechanics.rune.paths.resolve.GraspOfTheUndying;
@@ -53,7 +53,7 @@ import java.util.*;
 import java.time.Duration;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class DamageListener implements Listener, RuneCooldownGate {
+public class DamageListener implements Listener, CooldownGate {
 
     private final LeagueMechanics plugin;
     private final RuneManager runeManager;
@@ -457,6 +457,8 @@ public class DamageListener implements Listener, RuneCooldownGate {
                 }
             }
         }
+
+        SpellCastingManager.getInstance().onMeleeHit(attacker, target);
     }
 
     @EventHandler
@@ -637,7 +639,7 @@ public class DamageListener implements Listener, RuneCooldownGate {
         double targetAR = damage.getTargetAR(target);
         double targetMR = damage.getTargetMR(target);
 
-        double baseLifeStealPercent = itemStatsManager.getItemLS(player);
+        double baseLifeStealPercent = itemStatsManager.getItemLS(player) + stats.getRuneLifeSteal(player);
         double effectiveLifeSteal = stats.getEffectiveLifeSteal(player, baseLifeStealPercent);
 
         double totalDamage = damage.DamageCalculation(player, target, 0, 0, 0, 0);
@@ -695,6 +697,10 @@ public class DamageListener implements Listener, RuneCooldownGate {
 
         if (!(target instanceof Player)) {
             target.setKiller(player);
+        }
+        totalDamage = DamageManager.applyOutgoingPlayerDamageRunes(player, target, totalDamage);
+        if (target instanceof Player victim) {
+            totalDamage = DamageManager.applyIncomingPlayerDamageRunes(victim, player, totalDamage);
         }
         target.damage(totalDamage);
 

@@ -1,6 +1,6 @@
 package dev.ixpu.leaguemechanics.entity.player;
 
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.rune.paths.RunePath;
 import org.bukkit.entity.Player;
 

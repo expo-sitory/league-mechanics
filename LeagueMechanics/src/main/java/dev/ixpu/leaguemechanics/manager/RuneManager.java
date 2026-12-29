@@ -4,13 +4,15 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.PlayerRuneData;
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.entity.player.PlayerStats;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.rune.paths.RunePath;
 import dev.ixpu.leaguemechanics.util.RuneRegistry;
 import dev.ixpu.leaguemechanics.util.RunePersistence;
@@ -126,6 +128,40 @@ public class RuneManager {
                 rune.tick(player);
             }
         }
+
+        sendSlotRuneActionBar(player, runeData);
+    }
+
+    /**
+     * Keystones send their own action bar in tick(). Slot runes only expose a display section,
+     * so when any slot rune is equipped the full bar (keystone + slot runes + stats) is re-sent
+     * after the keystone tick so the slot rune icons are shown next to the keystone icon.
+     */
+    private void sendSlotRuneActionBar(Player player, PlayerRuneData runeData) {
+        StringBuilder slotSections = new StringBuilder();
+        CooldownHandler[] slotRunes = {
+                runeData.getPrimarySlot1Rune(),
+                runeData.getPrimarySlot2Rune(),
+                runeData.getPrimarySlot3Rune(),
+                runeData.getSecondarySlot1Rune(),
+                runeData.getSecondarySlot2Rune()
+        };
+        for (CooldownHandler rune : slotRunes) {
+            if (rune == null) continue;
+            String section = rune.getDisplaySection(player);
+            if (section == null || section.isEmpty()) continue;
+            slotSections.append(section).append(' ');
+        }
+        if (slotSections.length() == 0) {
+            return;
+        }
+
+        CooldownHandler keystone = runeData.getKeystoneRune();
+        String keystoneSection = keystone != null ? keystone.getDisplaySection(player) : "";
+        String statsDisplay = PlayerStats.getOrCreate(player).getActionBarSections(player);
+
+        String message = (keystoneSection.isEmpty() ? "" : keystoneSection + " ") + slotSections + statsDisplay;
+        player.sendActionBar(Component.text(message));
     }
 
     public PlayerRuneData getPlayerRuneData(Player player) {

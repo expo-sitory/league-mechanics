@@ -4,7 +4,8 @@ import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.ProjectileHoming;
 import dev.ixpu.leaguemechanics.entity.player.PlayerRuneData;
 import dev.ixpu.leaguemechanics.entity.player.PlayerStats;
-import dev.ixpu.leaguemechanics.rune.CooldownHandler;
+import dev.ixpu.leaguemechanics.manager.SpellCastingManager;
+import dev.ixpu.leaguemechanics.util.CooldownHandler;
 import dev.ixpu.leaguemechanics.entity.player.abilities.ClassAbilities;
 import dev.ixpu.leaguemechanics.entity.player.abilities.ClassAbilitiesRegistry;
 import dev.ixpu.leaguemechanics.entity.player.abilities.assassin.BattleRoar;
@@ -76,8 +77,8 @@ public class ClassAbilitiesListener implements Listener {
     private void tickActionBarFallback() {
         for (Player player : Bukkit.getOnlinePlayers()) {
             ClassAbilities skill = skills.getSelectedSkill(player);
-            if (skill == null) continue;
-            if (skills.getRemainingCooldownSeconds(player, skill) <= 0 && !skills.isEffectActive(player, skill)) continue;
+            boolean skillBusy = skill != null && skills.isEffectActive(player, skill);
+            if (!skillBusy && !SpellCastingManager.getInstance().isBusy(player)) continue;
             if (hasEquippedRunes(player)) continue;
             String text = PlayerStats.getOrCreate(player).getActionBarSections(player).trim();
             if (!text.isEmpty()) {

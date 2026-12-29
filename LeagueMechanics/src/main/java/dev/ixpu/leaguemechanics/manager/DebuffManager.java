@@ -1,5 +1,6 @@
 package dev.ixpu.leaguemechanics.manager;
 
+import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityCastType;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.debuff.DebuffType;
 import dev.ixpu.leaguemechanics.entity.player.ClassPassives;
@@ -96,6 +97,7 @@ public class DebuffManager {
         debuffStrengths.computeIfAbsent(uuid, k -> new HashMap<>()).put(type, Math.max(0.0, strength));
         if (isCrowdControl(type)) {
             latestCrowdControl.put(uuid, type);
+            AbilityCastType.markCrowdControl(target);
         }
 
         if (type == DebuffType.SLOW && strength > 0) {
@@ -123,7 +125,8 @@ public class DebuffManager {
         if (plugin == null) return 0;
         ItemStatsManager statsManager = plugin.getStatsManager();
         if (statsManager == null) return 0;
-        return Math.max(0.0, statsManager.getItemTN(target) + BuffManager.getInstance().getBonus(target, BuffManager.Stat.TN));
+        return Math.max(0.0, statsManager.getItemTN(target) + BuffManager.getInstance().getBonus(target, BuffManager.Stat.TN)
+                + SpellCastingManager.getInstance().getTenacityBonus(target));
     }
 
     private long getEffectiveExpiry(Player target, DebuffType type, long rawExpiry) {

@@ -131,7 +131,7 @@ public class PlayerStatsListener {
         double buffMS = BuffManager.getInstance().getBonus(player, BuffManager.Stat.MS);
         double classMS = dev.ixpu.leaguemechanics.entity.player.ClassPassives.getMovementSpeedBonus(player)
                 + dev.ixpu.leaguemechanics.manager.AbilityEffectManager.getInstance().getMovementSpeedBonus(player);
-        double bonusMS = itemMS + runeMS + shardMS + buffMS + classMS;
+        double bonusMS = itemMS + runeMS + shardMS + buffMS + classMS + playerStats.getRuneMovementSpeed(player);
         UUID playerId = player.getUniqueId();
 
         var attr = player.getAttribute(Attribute.MOVEMENT_SPEED);

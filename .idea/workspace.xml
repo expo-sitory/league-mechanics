@@ -5,12 +5,434 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cda9b1ea-0c5c-4d4f-b093-41df2f38c092" name="Changes" comment="Balancing Stage">
-      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/LeagueMechanics.zip" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/LeagueMechanics.zip" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/font/glyph_E4.png" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/font/glyph_E4.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Java/assets/minecraft/font/default.json" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/packs/Java/assets/minecraft/font/default.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_10_4_26,_7_59 PM_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_10_4_26__7_59PM__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/LeagueMechanics.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/font/glyph_E2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/font/glyph_E4.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/manifest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/pack.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/item_texture.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/absolute_zero.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/abyssal_mask.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/abyssal_mask_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/aether_wisp.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/aether_wisp_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/amplifying_tome.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/amplifying_tome_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ardent_censer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ardent_censer_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/atmas_reckoning.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/atmas_reckoning_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/b_f_sword.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/b_f_sword_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bamis_cinder.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bamis_cinder_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bandleglass_mirror.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bandleglass_mirror_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bandlepipes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bandlepipes_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/banshees_veil.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/banshees_veil_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/battle_roar.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/berserkers_greaves.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/berserkers_greaves_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/black_cleaver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/black_cleaver_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/black_shield.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/blackfire_torch.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/blackfire_torch_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/blade_of_the_ruined_king.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/blade_of_the_ruined_king_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/blasting_wand.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/blasting_wand_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/blightting_jewel.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/blightting_jewel_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bloodletters_curse.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bloodletters_curse_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bloodthirster.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bloodthirster_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/boots.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/boots_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bramble_vest.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/bramble_vest_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/caulfields_warhammer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/caulfields_warhammer_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/chain_of_corruption.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/chain_vest.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/chain_vest_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/chempunk_chainsword.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/chempunk_chainsword_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cloak_of_agility.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cloak_of_agility_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cloth_armor.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cloth_armor_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cosmic_drive.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cosmic_drive_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cosmic_radiance.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cryptbloom.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cryptbloom_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/crystalline_bracer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/crystalline_bracer_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cull.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/cull_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/curse_of_the_sad_mummy.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dagger.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dagger_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dark_seal.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dark_seal_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dead_mans_plate.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dead_mans_plate_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/death_surge.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/deaths_dance.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/deaths_dance_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/demonic_ascension.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/divine_judgment.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dominus.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_blade.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_blade_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_bow.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_bow_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_helm.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_helm_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_ring.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_ring_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_shield.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/dorans_shield_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/eclipse.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/eclipse_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/edge_of_night.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/edge_of_night_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/endless_hunger.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/endless_hunger_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/essence_reaver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/essence_reaver_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/executioners_calling.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/executioners_calling_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/experimental_hexplate.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/experimental_hexplate_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/faeri_charm.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/faeri_charm_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/fate_sealed.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/fated_ashes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/fated_ashes_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/final_hour.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/final_spark.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/flendish_codex.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/flendish_codex_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/forbidden_idol.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/forbidden_idol_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/force_of_nature.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/force_of_nature_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/frozen_heart.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/fury_of_the_sands.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/giants_belt.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/giants_belt_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/glowing_mote.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/glowing_mote_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/grandmaster_at_arms.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/guardian_angel.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/guardian_angel_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/guinsoos_rageblade.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/guinsoos_rageblade_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/haunting_guise.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/haunting_guise_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hearthbound_axe.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hearthbound_axe_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/heartsteel.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/heartsteel_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hexdrinker.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hexdrinker_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hexoptics_c44.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hexoptics_c44_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hextech_alternator.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hextech_alternator_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hijack.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hollowed_mist.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/horizon_focus.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/horizon_focus_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hubris.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hubris_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hullbreaker.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/hullbreaker_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/iceborn_gauntlet.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/iceborn_gauntlet_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/immortal_shieldbow.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/immortal_shieldbow_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/imperial_mandate.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/imperial_mandate_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/infinity_edge.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/infinity_edge_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/inspire.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/jaksho_the_protean.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/jaksho_the_protean_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/kindlegem.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/kindlegem_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/knights_vow.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/knights_vow_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/kraken_slayer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/kraken_slayer_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/lambs_sprite.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/last_whisper.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/last_whisper_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/liandrys_torment.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/liandrys_torment_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/lich_bane.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/lich_bane_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/life_form_disintegration_ray.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/lightning_crash.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/long_sword.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/long_sword_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/lord_dominiks_regards.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/lord_dominiks_regards_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/lost_chapter.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/lost_chapter_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ludens_echo.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ludens_echo_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/malignance.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/malignance_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/maw_of_malmortius.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/maw_of_malmortius_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/meditate.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/mejais_soulstealer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/mejais_soulstealer_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/mercurial_scimitar.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/mercurial_scimitar_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/mercurys_treads.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/mercurys_treads_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/monsoon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/morellonomicon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/morellonomicon_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/mortal_reminder.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/mortal_reminder_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/nashors_tooth.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/nashors_tooth_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/navori_flickerblade.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/navori_flickerblade_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/needlessly_large_rod.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/needlessly_large_rod_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/negatron_cloak.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/negatron_cloak_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/noonquiver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/noonquiver_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/null_magic_mantle.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/null_magic_mantle_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/oblivion_orb.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/oblivion_orb_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/overlords_bloodmail.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/overlords_bloodmail_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/paranoia.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/perfect_execution.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/petrifying_gaze.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/phage.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/phage_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/phantom_dancer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/phantom_dancer_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/phantom_undertow.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/pickaxe.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/pickaxe_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/plated_steelcaps.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/plated_steelcaps_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/pop_blossom.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rabadons_deathcap.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rabadons_deathcap_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ragnarok.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rangers_focus_2.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rapid_firecannon.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rapid_firecannon_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ravenous_hydra.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ravenous_hydra_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rectrix.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rectrix_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/recurve_bow.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/recurve_bow_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rejuvenation_bead.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rejuvenation_bead_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rend.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/requiem.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/riftmaker.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/riftmaker_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/riftwalk.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rite_of_ruin.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rod_of_ages.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ruby_crystal.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/ruby_crystal_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/runaans_hurricane.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/runaans_hurricane_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rylais_crystal_scepter.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/rylais_crystal_scepter_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/saguine_pool.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/scouts_slingshot.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/scouts_slingshot_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/seismic_field.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/seraphs_embrace.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/serpents_fang.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/serpents_fang_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/serrated_dirk.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/serrated_dirk_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/seryldas_grudge.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/seryldas_grudge_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shadow_assault.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shadowflame.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shadowflame_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/sheen.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/sheen_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shield_of_durand.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_all.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_assassin.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_fighter.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_mage.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_marksman.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_scroll_down.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_scroll_down_off.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_scroll_up.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_scroll_up_off.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_stat_ad.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_stat_ap.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_stat_as.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_stat_cc.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_stat_ms.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_support.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shop_tank.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/shurelyas_battlesong.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/solar_flare.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/sorcerers_shoes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/sorcerers_shoes_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/spear_of_shojin.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/spear_of_shojin_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/spectres_cowl.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/spectres_cowl_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/spirit_visage.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/spirit_visage_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/spray_and_pray.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/staff_of_flowing_water.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/staff_of_flowing_water_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/stand_united.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/static_field.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/statikk_shiv.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/statikk_shiv_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/steel_sigil.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/steel_sigil_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/steraks_gage.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/steraks_gage_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/stormbringer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/stormrazor.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/stormrazor_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/stormsurge.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/stormsurge_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/stridebreaker.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/stridebreaker_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/sundered_sky.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/sundered_sky_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/sunfire_aegis.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/sunfire_aegis_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/surround_sounds.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/terminus.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/terminus_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/the_brutalizer.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/the_brutalizer_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/the_collector.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/the_collector_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/thornmail.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/thornmail_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/tiamat.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/tiamat_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/tides_of_blood.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/titanic_hydra.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/titanic_hydra_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/transcend_ones_self.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/trinity_force.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/trinity_force_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/tunneler.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/tunneler_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/undying_rage.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/unending_despair.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/unending_despair_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/vampiric_scepter.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/vampiric_scepter_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/verdant_barrier.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/verdant_barrier_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/void_staff.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/void_staff_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/voltaic_cyclosword.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/voltaic_cyclosword_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/wardens_mail.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/wardens_mail_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/warm_hugs.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/warmogs_armor.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/warmogs_armor_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/wingborne_storm.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/winged_moonplate.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/winged_moonplate_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/winters_approach.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/wish.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/wits_end.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/wits_end_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/world_ender.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/youmuus_ghostblade.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/youmuus_ghostblade_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/yun_tal_wildarrows.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/yun_tal_wildarrows_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/zeal.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/zeal_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/zekes_convergence.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/zekes_convergence_locked.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/packs/Bedrock/textures/items/zhonyas_hourglass.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/LeagueMechanics.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/LeagueMechanics.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/command/CommandHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/command/CommandHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/command/CommandTabCompletions.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/command/CommandTabCompletions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/ClassPassives.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/ClassPassives.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/PlayerRuneData.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/PlayerRuneData.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/PlayerStats.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/PlayerStats.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/ClassAbilities.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/ClassAbilities.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/mage/PetrifyingGaze.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/mage/PetrifyingGaze.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/mage/Riftwalk.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/mage/Riftwalk.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/support/Inspire.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/support/Inspire.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/support/SupportEffects.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/support/SurroundSound.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/support/SurroundSound.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/support/Wish.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/support/Wish.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/tank/CosmicRadiance.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/tank/CosmicRadiance.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/tank/SeismicBastion.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/tank/SeismicBastion.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/tank/ShieldOfDurand.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/abilities/tank/ShieldOfDurand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/skills/Dash.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/skills/Dash.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/skills/DoubleJump.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/skills/DoubleJump.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/skills/Parry.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/entity/player/skills/Parry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/gui/InspectGUI.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/gui/InspectGUI.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/ClassAbilitiesListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/ClassAbilitiesListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/DamageListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/DamageListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/DeathListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/DeathListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/PlayerEventListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/PlayerEventListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/PlayerSkillListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/PlayerSkillListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/PlayerStatsListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/PlayerStatsListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/RuneListener.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/listener/RuneListener.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/AbilityEffectManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/AbilityEffectManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/ClassAbilitiesManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/ClassAbilitiesManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/DamageManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/DamageManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/DebuffManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/DebuffManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/ItemPassivesManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/ItemPassivesManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/RuneManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/manager/RuneManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/placeholder/PlaceholderRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/placeholder/PlaceholderRegistry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/CooldownHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/util/CooldownHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/RuneCooldownGate.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/util/CooldownGate.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/domination/HailOfBlades.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/domination/HailOfBlades.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/inspiration/FirstStrike.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/inspiration/FirstStrike.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/inspiration/GlacialAugment.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/inspiration/GlacialAugment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/resolve/AfterShock.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/resolve/AfterShock.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/resolve/Guardian.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/resolve/Guardian.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/sorcery/ArcaneComet.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/sorcery/ArcaneComet.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/sorcery/DeathfireTorch.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/sorcery/DeathfireTorch.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/sorcery/StormRaiderSurge.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/paths/sorcery/StormRaiderSurge.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/rune/slots/RuneSlot.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/util/RuneRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/util/RuneRegistry.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/util/StacksHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/java/dev/ixpu/leaguemechanics/util/StacksHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/resources/abilities.yml" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/resources/abilities.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/resources/icons.yml" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/resources/icons.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/resources/plugin.yml" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/resources/plugin.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LeagueMechanics/src/main/resources/runes.yml" beforeDir="false" afterPath="$PROJECT_DIR$/LeagueMechanics/src/main/resources/runes.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -69,8 +491,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/expo-sitory/kupalmc-server.git&quot;,
-    &quot;accountId&quot;: &quot;221abf36-7b39-4f2e-aac7-a8542d38af02&quot;
+    &quot;url&quot;: &quot;https://github.com/expo-sitory/league-mechanics/&quot;,
+    &quot;accountId&quot;: &quot;f4802bee-3d03-48e4-83b4-ce200b16dc79&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -156,55 +578,55 @@
     <option name="openDirectoriesWithSingleClick" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;JAR Application.LeagueMechanics-1.2.0.jar.executor&quot;: &quot;Debug&quot;,
-    &quot;JAR Application.Test Server.executor&quot;: &quot;Debug&quot;,
-    &quot;Maven.CoordsSync [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.HorseStamina [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.LeagueMechanics [clean, package].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.LeagueMechanics [clean,install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.LeagueMechanics [clean,package].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.LeagueMechanics [clean,validate,compile...].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.LeagueMechanics [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.LeagueMechanics [install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.LeagueMechanics [verify].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.cullingames [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.item-origin [clean].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.mappings&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.highlight.symlinks&quot;: &quot;true&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.date&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.permissions&quot;: &quot;false&quot;,
-    &quot;WebServerToolWindowPanel.toolwindow.show.size&quot;: &quot;false&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;deletionFromPopupRequiresConfirmation&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;debug-session&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/exponent/minecraft-projects/test-server&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.runner&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "JAR Application.LeagueMechanics-1.2.0.jar.executor": "Debug",
+    "JAR Application.Test Server.executor": "Debug",
+    "Maven.CoordsSync [clean].executor": "Run",
+    "Maven.HorseStamina [clean].executor": "Run",
+    "Maven.LeagueMechanics [clean, package].executor": "Run",
+    "Maven.LeagueMechanics [clean,install].executor": "Run",
+    "Maven.LeagueMechanics [clean,package].executor": "Run",
+    "Maven.LeagueMechanics [clean,validate,compile...].executor": "Run",
+    "Maven.LeagueMechanics [clean].executor": "Run",
+    "Maven.LeagueMechanics [install].executor": "Run",
+    "Maven.LeagueMechanics [verify].executor": "Run",
+    "Maven.cullingames [clean].executor": "Run",
+    "Maven.item-origin [clean].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.mappings": "true",
+    "WebServerToolWindowPanel.toolwindow.highlight.symlinks": "true",
+    "WebServerToolWindowPanel.toolwindow.show.date": "false",
+    "WebServerToolWindowPanel.toolwindow.show.permissions": "false",
+    "WebServerToolWindowPanel.toolwindow.show.size": "false",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "deletionFromPopupRequiresConfirmation": "false",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/exponent/Desktop/minecraft-projects/league-mechanics",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.settings.project.maven.runner",
+    "to.speed.mode.migration.done": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/LeagueMechanics/target" />
@@ -223,15 +645,6 @@
     <key name="CopyClassDialog.RECENTS_KEY">
       <recent name="dev.ixpu.leaguemechanics.item.passives" />
     </key>
-  </component>
-  <component name="RunManager">
-    <configuration name="Test Server" type="JarApplication">
-      <option name="JAR_PATH" value="$PROJECT_DIR$/../test-server/server.jar" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/../test-server" />
-      <option name="ALTERNATIVE_JRE_PATH" />
-      <module name="LeagueMechanics" />
-      <method v="2" />
-    </configuration>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -253,6 +666,10 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="dependencySupport" implementationName="java:net.kyori:adventure-api" />
+    <option featureType="dependencySupport" implementationName="java:io.papermc.paper:paper-api" />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">

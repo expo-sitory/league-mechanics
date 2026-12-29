@@ -1,5 +1,6 @@
 package dev.ixpu.leaguemechanics.entity.player.abilities.support;
 
+import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityCastType;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClassType;
 import dev.ixpu.leaguemechanics.entity.player.PlayerStats;
@@ -116,11 +117,12 @@ public class SurroundSound extends ClassAbilities {
     @Override
     public boolean cast(Player caster) {
         int ticks = Math.max(1, (int) Math.round(getEffectSeconds() * 20.0));
-        new Domain(caster, SupportEffects.groundedCenter(caster), getRadius(), ticks, getAbsorptionHearts()).start();
+        new Domain(caster, SupportEffects.groundedCenter(caster), getRadius(), ticks, getAbsorptionHearts(),
+                AbilityCastType.amplify(caster, 1.0)).start();
         return true;
     }
 
-    private void heal(List<Player> targets) {
+    private void heal(List<Player> targets, double effectScale) {
         double fraction = getHealPercent() / 100.0;
         if (fraction <= 0.0) return;
 
@@ -134,7 +136,7 @@ public class SurroundSound extends ClassAbilities {
             if (missing <= 0 || UndyingRage.isActive(target)) continue;
 
             double multiplier = PlayerStats.getOrCreate(target).getEffectiveHealingMultiplier(target);
-            target.setHealth(Math.min(max, target.getHealth() + missing * fraction * multiplier));
+            target.setHealth(Math.min(max, target.getHealth() + missing * fraction * multiplier * effectScale));
 
             Location loc = target.getLocation().add(0, 1.0, 0);
             target.getWorld().spawnParticle(Particle.HEART, loc, 6, 0.4, 0.6, 0.4, 0.0);
@@ -191,6 +193,7 @@ public class SurroundSound extends ClassAbilities {
         private final double radius;
         private final int totalTicks;
         private final double hearts;
+        private final double effectScale;
         private final int descentTicks;
         private final int descentStart;
         private final Set<UUID> inside = new HashSet<>();
@@ -199,13 +202,14 @@ public class SurroundSound extends ClassAbilities {
         private int waveTick = 0;
         private boolean ended = false;
 
-        Domain(Player caster, Location center, double radius, int totalTicks, double hearts) {
+        Domain(Player caster, Location center, double radius, int totalTicks, double hearts, double effectScale) {
             this.caster = caster;
             this.center = center;
             this.world = center.getWorld();
             this.radius = radius;
             this.totalTicks = totalTicks;
             this.hearts = hearts;
+            this.effectScale = effectScale;
             this.descentTicks = Math.min(DESCENT_TICKS, totalTicks);
             this.descentStart = totalTicks - descentTicks;
         }
@@ -260,7 +264,7 @@ public class SurroundSound extends ClassAbilities {
                 present.add(player.getUniqueId());
                 if (inside.add(player.getUniqueId())) {
                     AbilityEffectManager.getInstance().activate(player, AbilityEffectType.SURROUND_SOUND, remainingTicks / 20.0);
-                    SupportEffects.grantAbsorption(player, absorptionKey, hearts);
+                    SupportEffects.grantAbsorption(player, absorptionKey, hearts, effectScale);
                     Location loc = player.getLocation().add(0, 1.0, 0);
                     world.spawnParticle(Particle.NOTE, loc, 10, 0.5, 0.7, 0.5, 1.0);
                     world.playSound(loc, Sound.BLOCK_NOTE_BLOCK_BELL, 0.7f, 1.5f);
@@ -358,7 +362,7 @@ public class SurroundSound extends ClassAbilities {
                 Player player = Bukkit.getPlayer(id);
                 if (player != null) healed.add(player);
             }
-            heal(healed);
+            heal(healed, effectScale);
             for (Player player : healed) {
                 restoreHunger(player);
                 repairArmor(player);

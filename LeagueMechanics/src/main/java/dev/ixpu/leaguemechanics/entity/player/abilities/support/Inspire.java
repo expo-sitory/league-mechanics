@@ -1,5 +1,6 @@
 package dev.ixpu.leaguemechanics.entity.player.abilities.support;
 
+import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityCastType;
 import dev.ixpu.leaguemechanics.LeagueMechanics;
 import dev.ixpu.leaguemechanics.entity.player.PlayerClassType;
 import dev.ixpu.leaguemechanics.entity.player.abilities.AbilityEffectType;
@@ -81,10 +82,11 @@ public class Inspire extends ClassAbilities {
         List<Player> targets = SupportEffects.partyInRange(caster, getRadius());
         int ticks = Math.max(1, (int) Math.round(getEffectSeconds() * 20.0));
         double hearts = getAbsorptionHearts();
+        double effectScale = hearts > 0 ? AbilityCastType.amplify(caster, 1.0) : 1.0;
 
         for (Player target : targets) {
             AbilityEffectManager.getInstance().activate(target, AbilityEffectType.INSPIRE);
-            SupportEffects.grantAbsorption(target, absorptionKey, hearts);
+            SupportEffects.grantAbsorption(target, absorptionKey, hearts, effectScale);
             plugin.getPlayerEventListener().applyPlayerStats(target);
 
             Location loc = target.getLocation().add(0, 1.0, 0);
