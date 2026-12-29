@@ -1,0 +1,225 @@
+# Text for the rune dialog menus (/runeselection, /lm runes).
+# Descriptions use MiniMessage tags like <red>text</red>, the same style as the old DialogWindow files.
+# Missing entries fall back to the defaults inside the plugin jar.
+# Order of keystones and lesser runes inside each row follows the order of this file.
+paths:
+  precision:
+    name: ᴘʀᴇᴄɪꜱɪᴏɴ
+    color: gold
+    accent: yellow
+  domination:
+    name: ᴅᴏᴍɪɴᴀᴛɪᴏɴ
+    color: dark_red
+    accent: red
+  resolve:
+    name: ʀᴇꜱᴏʟᴠᴇ
+    color: dark_green
+    accent: green
+  sorcery:
+    name: ꜱᴏʀᴄᴇʀʏ
+    color: dark_blue
+    accent: blue
+  inspiration:
+    name: ɪɴꜱᴘɪʀᴀᴛɪᴏɴ
+    color: dark_aqua
+    accent: aqua
+keystones:
+  press-the-attack:
+    name: Press The Attack
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Melee attacks against entities apply a stack for 3 seconds, refreshing on subsequent applications. Stacking up to 3 times, the third stack consumes all stacks to deal 12.5 - 23.8 (based on level) bonus adaptive damage.'
+  lethal-tempo:
+    name: Lethal Tempo
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Melee attacks against entities grant a stack for 6 seconds, refreshing on subsequent attacks and stacking up to 6 times. At maximum stacks, attacks empower to fire a bolt gaining 60% bonus attack speed and deal 5.5 - 10.4 (based on level) adaptive damage, lasting 3 seconds with a 30 seconds cooldown after expiring.'
+  fleet-footwork:
+    name: Fleet Footwork
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Moving and projectile attacks generate Charges, up to 100. At 100 Charges, your next projectile attack consumes all stacks and heals you for 40% (+ 10% from total AD & 5% for AP) of missing health plus gain +20% movement speed lasting for 5 seconds which refreshes on your next projectile attack.'
+  conqueror:
+    name: Conqueror
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Dealing damage to entities generates stacks of Conqueror, lasting 5 seconds and refreshing on subsequent damage. Stacking up to 12 times, each stack grants 0.8 - 1.5 (based on level) bonus adaptive damage.'
+  electrocute:
+    name: Electrocute
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Dealing damage apply stacks against the target, up to one per cast instance per entity. Applying 3 stacks to a target within 3 second period causes them to be struck by lightning, dealing them 34.5 - 65.1 (based on level) adaptive damage.'
+  dark-harvest:
+    name: Dark Harvest
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Reap the souls of fallen enemies. Dealing damage to entities below of their 50% of maximum health deals 17.5 - 33.3 (based on level) bonus adaptive damage (+ 7 per soul, up to 20 stacks) and after 0.75 seconds delay, reap 1 soul. This cannot occur again for 1 minute.'
+  hail-of-blades:
+    name: Hail of Blades
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Taking or dealing melee damage to a target triggers Hail of Blades, and if the windup completes you gain 2 stacks of the effect for 3 seconds, each attacks consume a stack until all stacks are consumed, expiring one by one after not attacking for 3 seconds. While Hail of blades are active, you gain 40% bonus attack speed and attacks deal 24 bonus true damage.'
+  grasp-of-the-undying:
+    name: Grasp of the Undying
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Entering combat generates stacks for 5 seconds, stacking up to 4 times. At maximum stacks, heals you for 30% of missing health, and temporarily increases you max health by 2 hp, up to maximum of 30. (disappears after leaving)'
+  after-shock:
+    name: Aftershock
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: After immobilizing (Applying Crowd Control Effects) a target, gain 55 bonus AR and MR for 2.5s, after the duration ends you release a shockwave that deals 6.5 magic damage (+5% from total HP).'
+  guardian:
+    name: Guardian
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: When standing within 5 blocks of a partied player(s), you raises your Guard. If you or other Guarded player would take damage from any source, you all are granted with bonus 30% AR and MR that last for 10 seconds.'
+  arcane-comet:
+    name: Arcane Comet
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Striking with a projectile hurls an Arcane Comet at your target''s location that lands after 0.825 seconds, dealing 24.5 - 33.5 (based on level) adaptive damage (+ 3% from total AD and 4% for AP). The comet''s impact is amplified 2x while falling, making distance and positioning crucial.'
+  deathfire-torch:
+    name: Deathfire Torch
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Ignite your enemies with searing flames. Weapon attacks with Fire Aspect or Flame enchantments engulfs a target in fire for 1.5 seconds, ticking every 10 ticks for a total of 3 damage instances. Each tick deals 0.7 - 1.95 (based on level) magic damage (+2% from total AD and 4% for AP).'
+  storm-raider-surge:
+    name: Storm Raider's Surge
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Dealing damage to a target equal to 20% of its maximum health within 3 seconds removes all active debuff effects and grants you 20% bonus movement speed.'
+  first-strike:
+    name: First Strike
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Strike first, strike hard. Your first attack after 0.25 seconds of not attacking grants 12 XP and activates First Strike for 3 seconds. During this window, deal 14 true damage bonus on every attack while tracking total bonus damage dealt. When First Strike expires, gain bonus XP equal to your total tracked damage.'
+  glacial-augment:
+    name: Glacial Augment
+    description: 'ᴘᴀꜱꜱɪᴠᴇ: Freeze your enemies in place. Striking with a projectile will cause powdered snow to encase and slow them by 20% (+ 7% from total AD and 6% for AP) and have their damage reduced by 15%.'
+lesser-runes:
+  cheap-shot:
+    name: Cheap Shot
+    description: Your damage against a target affected by crowd control deals 10 (x level bonus) bonus true damage. 4s cooldown.
+  taste-of-blood:
+    name: Taste of Blood
+    description: Damaging a target heals you for 4 (x level bonus). Does nothing at full health. 20s cooldown.
+  sudden-impact:
+    name: Sudden Impact
+    description: Damaging a target within 2s of using a dash or double jump deals 5 (x level bonus) bonus true damage. 20s cooldown.
+  sixth-sense:
+    name: Sixth Sense
+    description: Get a title alert when an invisible enemy player is within 20 blocks. 30s cooldown.
+  grisly-mementos:
+    name: Grisly Mementos
+    description: After a takedown on a player, reduce all your active cooldowns by 20%. 60s cooldown.
+  treasure-hunter:
+    name: Treasure Hunter
+    description: Player kills grant a Bounty Hunter stack (max 5). Each kill gives 50 money per stack, up to 250.
+  relentless-hunter:
+    name: Relentless Hunter
+    description: Player kills grant Bounty Hunter stacks (max 5). Each stack gives +3 movement speed, up to 15.
+  ultimate-hunter:
+    name: Ultimate Hunter
+    description: Player kills grant Bounty Hunter stacks (max 5). Each stack gives +6 ability haste, up to 30.
+  absorb-life:
+    name: Absorb Life
+    description: Killing a target heals you for 5 (x level bonus). 20s cooldown.
+  triumph:
+    name: Triumph
+    description: A takedown on a player heals 2.5% max health plus 5% of missing health. 20s cooldown.
+  presence-of-mind:
+    name: Presence of Mind
+    description: A takedown on a player restores 20 saturation. 20s cooldown.
+  legend-alacrity:
+    name: 'Legend: Alacrity'
+    description: Takedowns grant Legend stacks (max 15) for up to 18% bonus attack speed at max stacks.
+  legend-haste:
+    name: 'Legend: Haste'
+    description: Takedowns grant Legend stacks (max 15) for up to 15 bonus ability haste at max stacks.
+  legend-bloodline:
+    name: 'Legend: Bloodline'
+    description: Takedowns grant Legend stacks (max 15), each giving 0.45% life steal, up to 6.75%.
+  coup-de-grace:
+    name: Coup de Grace
+    description: Hitting a target below 40% max health grants 10s of +8% damage to targets below 40% max health. 20s cooldown after expiring.
+  cut-down:
+    name: Cut Down
+    description: Hitting a target above 60% max health grants 10s of +8% damage to targets above 60% max health. 20s cooldown after expiring.
+  last-stand:
+    name: Last Stand
+    description: Hitting while below 60% max health grants 10s of +5% damage, +11% while below 30%, refreshed on each hit while still under the threshold. 20s cooldown after expiring.
+  demolish:
+    name: Demolish
+    description: Every 10 blocks broken gives a stack (max 3). The 3rd stack consumes all and grants Haste II for 10s, refreshed on each block break. 60s cooldown after it expires.
+  font-of-life:
+    name: Font of Life
+    description: Applying crowd control to a target grants you and party members within 10 blocks 20 absorption hearts for 20s. 30s cooldown.
+  shield-bash:
+    name: Shield Bash
+    description: Blocking an attack with a shield grants +20% bonus AD for 2.5s. 30s cooldown after a successful hit or when it expires.
+  conditioning:
+    name: Conditioning
+    description: Hitting a target or taking damage starts a 15s windup. Once complete, gain 40 armor and magic resist for 10s, refreshed when you attack or get damaged. 20s cooldown after expiring.
+  second-wind:
+    name: Second Wind
+    description: After taking damage from a player, restore 2% of your missing health over 5s, refreshed on further damage. 20s cooldown after expiring.
+  bone-plating:
+    name: Bone Plating
+    description: After taking damage from a player, the next 3 attacks from that player within 7s deal 30 (x level bonus)% less damage. 55s cooldown.
+  overgrowth:
+    name: Overgrowth
+    description: Takedowns grant Overgrowth stacks (max 5), each giving +3 health regen.
+  revitalize:
+    name: Revitalize
+    description: +5 healing multiplier. Healing and shielding you receive is increased by 10% while below 40% health.
+  unflinching:
+    name: Unflinching
+    description: While affected by crowd control effects, gain +40 armor and magic resist.
+  axiom-arcanist:
+    name: Axiom Arcanist
+    description: Casting a class ability that damages a target or heals/shields party members increases its effect by 12%. 10s cooldown.
+  manaflow-band:
+    name: Manaflow Band
+    description: Casting a class ability that applies crowd control to a target grants 10 hunger bars. 40s cooldown.
+  nimbus-cloak:
+    name: Nimbus Cloak
+    description: Casting a class ability grants 15 (x level bonus) movement speed, decaying to 0 over 3s. 20s cooldown.
+  transcendence:
+    name: Transcendence
+    description: 'Level 5+: +5 ability haste. Level 8+: another +5. Level 11+: a takedown on a player reduces all active cooldowns by 20% (30s cooldown).'
+  celerity:
+    name: Celerity
+    description: +17% bonus movement speed.
+  absolute-focus:
+    name: Absolute Focus
+    description: +1.8 (x level bonus)% adaptive damage.
+  scorch:
+    name: Scorch
+    description: A class ability that deals damage to a player inflames them for 3s. 10s cooldown.
+  water-walking:
+    name: Water Walking
+    description: Walk on water. Sneak to sink.
+  gathering-storm:
+    name: Gathering Storm
+    description: Damaging a target stacks bonus adaptive damage, up to 4% at 9 stacks. Stacks expire one by one after 5s without attacking.
+shards:
+  ROW1_ADAP: Grants <gold>+15</gold> AD if your AD is higher than your AP, or <blue>+19</blue> AP the other way. Summed directly to your damage output.
+  ROW1_AS: +10 attack speed.
+  ROW1_CH: +18 ability haste.
+  ROW2_ADAP: Grants <gold>+15</gold> AD if your AD is higher than your AP, or <blue>+19</blue> AP the other way. Summed directly to your damage output.
+  ROW2_MS: +15 movement speed.
+  ROW2_HR: +2 health regen.
+  ROW3_HP: +20 health.
+  ROW3_TN: +30 tenacity, reducing the duration of crowd control effects.
+  ROW3_HR: +2 health regen.
+
+shard-stats:
+  ROW1_ADAP:
+    icon: stats.adaptive-force
+    value: '15 / 19'
+    name: Adaptive Force
+  ROW1_AS:
+    icon: stats.as
+    value: '10'
+    name: Attack Speed
+  ROW1_CH:
+    icon: stats.ch
+    value: '18'
+    name: Ability Haste
+  ROW2_ADAP:
+    icon: stats.adaptive-force
+    value: '15 / 19'
+    name: Adaptive Force
+  ROW2_MS:
+    icon: stats.ms
+    value: '15'
+    name: Movement Speed
+  ROW2_HR:
+    icon: stats.hr
+    value: '2'
+    name: Health Regen
+  ROW3_HP:
+    icon: stats.hp
+    value: '20'
+    name: Health
+  ROW3_TN:
+    icon: stats.tn
+    value: '30'
+    name: Tenacity
+  ROW3_HR:
+    icon: stats.hr
+    value: '2'
+    name: Health Regen
